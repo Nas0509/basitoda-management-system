@@ -27,7 +27,9 @@
     forgotButton.disabled = true;
     try {
       const client = makeClient();
-      const redirectTo = window.location.origin + window.location.pathname.replace(/[^/]*$/, '') + 'reset-password.html';
+      const currentDirectory = window.location.origin + window.location.pathname.replace(/[^/]*$/, '');
+      const redirectBase = String(config.siteUrl || currentDirectory).replace(/\/+$/, '');
+      const redirectTo = `${redirectBase}/reset-password.html`;
       const result = await client.auth.resetPasswordForEmail(email, { redirectTo });
       message.className = result.error ? 'message' : 'message success';
       message.textContent = result.error ? result.error.message : 'If this email has an account, a password reset link will be sent. Check your inbox.';
