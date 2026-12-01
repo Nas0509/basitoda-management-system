@@ -200,3 +200,7 @@ body.admin-dashboard-body .admin-welcome .member-today-chip span{color:#718096!i
 body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{color:#142033!important}
 .id-card-person .id-card-area-label{margin-top:3px}
 .id-card-person #printIdArea,.id-card-person #memberIdArea{font-size:clamp(7px,1.35vw,9px)}
+.member-analytics article.status-active strong{color:#207443}
+.member-analytics article.status-active:before{background:#e9f7ee;color:#207443}
+.member-analytics article.status-inactive strong{color:#b51e2a}
+.member-analytics article.status-inactive:before{background:#fff0f1;color:#b51e2a}
