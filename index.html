@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ed171f">
+  <meta name="description" content="Sign in to the BASITODA Management System.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/auth-extras.css">
+  <link rel="stylesheet" href="./src/experience.css">
+  <title>Sign In | BASITODA</title>
+</head>
+<body>
+  <main class="login-layout">
+    <section class="brand-panel" aria-label="BASITODA">
+      <div class="brand-lockup"><img src="./assets/logo.jpg" alt="BASITODA official logo"><span>CONFEDERATED<br><b>BASITODA, INC.</b></span></div>
+      <div class="brand-message"><div class="eyebrow"><i></i> MEMBER &amp; OPERATIONS SYSTEM</div><h1>Welcome<br>back.</h1><p>One secure sign-in for the BASITODA community.</p></div>
+      <div class="brand-foot"><span class="accent red"></span><span class="accent blue"></span><span class="accent green"></span><span>Serving our members, together.</span></div>
+    </section>
+    <section class="form-panel">
+      <div class="mobile-brand"><img src="./assets/logo.jpg" alt=""><b>BASITODA</b></div>
+      <div class="form-wrap">
+        <div class="eyebrow form-eyebrow">ACCOUNT ACCESS</div>
+        <h2 id="formHeading">Sign in to continue</h2>
+        <p class="form-intro">Use the email and password assigned to your account.</p>
+        <form id="loginForm" novalidate>
+          <label for="email">Email address</label>
+          <div class="input-wrap"><span class="input-icon" aria-hidden="true">@</span><input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com" required></div>
+          <label for="password">Password</label>
+          <div class="input-wrap"><span class="input-icon lock-icon" aria-hidden="true">●</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="show-password" type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+          <button class="sign-in" type="submit" id="signInButton">Sign in <span aria-hidden="true">→</span></button>
+          <p class="message" id="message" role="status" aria-live="polite"></p>
+        </form>
+        <button class="forgot-password" id="forgotPassword" type="button">Forgot password?</button>
+        <p class="account-switch">Don't have an account? <a href="./register.html">Register</a></p>
+        <div class="secure-note"><span aria-hidden="true">✦</span><p>Your account role is assigned by an Admin after review. Applicants cannot grant themselves Admin or Task Force access.</p></div>
+      </div>
+      <footer><span>© <span id="year"></span> BASITODA</span><span>Authorized accounts only</span></footer>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./src/supabase-config.js?v=20261129-4"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

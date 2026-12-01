@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ed171f">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/dashboard.css?v=20261201-4">
+  <link rel="stylesheet" href="./src/experience.css">
+  <title>BASITODA Admin</title>
+</head>
+<body class="dashboard-body admin-dashboard-body">
+  <main class="dashboard-card" id="loadingCard">
+    <img class="dashboard-logo" src="./assets/logo.jpg" alt="BASITODA logo">
+    <div class="eyebrow form-eyebrow">ACCOUNT VERIFIED</div>
+    <h1 id="loadingTitle">Checking your account…</h1>
+    <p id="loadingMessage" class="form-intro">Loading your BASITODA access.</p>
+  </main>
+
+  <div class="member-app-shell role-app-shell admin-app-shell hidden" id="adminApp">
+  <aside class="member-sidebar role-sidebar" aria-label="Admin navigation">
+    <button class="member-mobile-menu-toggle" id="roleMobileToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="roleSidebarContent"><span></span><span></span><span></span></button>
+    <a class="member-sidebar-brand" href="./dashboard.html"><img src="./assets/logo.jpg" alt=""><span>BASITODA<small>ADMIN PORTAL</small></span></a>
+    <div class="member-sidebar-content" id="roleSidebarContent">
+      <div class="member-sidebar-label">WORKSPACE</div>
+      <nav class="member-sidebar-nav role-sidebar-nav" aria-label="Admin sections">
+        <button type="button" data-role-view="overview" aria-current="page"><span aria-hidden="true">⌂</span>Overview</button>
+        <button type="button" data-role-view="members"><span aria-hidden="true">▤</span>Members</button>
+        <a href="./admin-approvals.html"><span aria-hidden="true">＋</span>Registration requests <small id="sidebarRequestCount"></small></a>
+        <a href="./admin-change-requests.html"><span aria-hidden="true">↗</span>Change requests <small id="sidebarChangeCount"></small></a>
+      </nav>
+      <div class="member-profile-menu" id="roleProfileMenu">
+        <button class="member-sidebar-foot member-profile-trigger" id="roleProfileToggle" type="button" aria-expanded="false" aria-controls="roleProfilePopover"><span class="member-sidebar-avatar" id="roleAvatar">A</span><span class="member-profile-name"><strong id="roleProfileName">Admin</strong><small>Administrator</small></span><span class="member-profile-chevron" aria-hidden="true">⌄</span></button>
+        <div class="member-profile-popover" id="roleProfilePopover" hidden><span class="member-profile-caption">SIGNED IN AS</span><strong class="member-profile-email" id="roleProfileEmail"></strong><button class="member-profile-signout" id="roleLogout" type="button"><span aria-hidden="true">↪</span>Sign out</button></div>
+      </div>
+    </div>
+  </aside>
+  <div class="member-workspace">
+  <header class="admin-topbar" id="adminHeader">
+    <div class="admin-topbar-inner">
+    <div class="admin-user"><span>ADMIN WORKSPACE</span></div>
+  
+    </div>
+  </header>
+
+  <main class="admin-shell" id="adminMain">
+    <section class="role-view active" data-role-panel="overview">
+    <section class="admin-welcome">
+      <div>
+        <div class="eyebrow admin-eyebrow"><i></i> ADMIN PORTAL</div>
+        <h1>Welcome, Admin</h1>
+        <p>Your BASITODA operations at a glance.</p>
+      </div>
+      <div class="member-today-chip"><span>TODAY</span><strong id="adminToday">—</strong></div>
+    </section>
+    <section class="admin-analytics" aria-label="Association analytics">
+      <article><span>Total members</span><strong id="analyticsTotal">—</strong></article>
+      <article><span>Active this year</span><strong id="analyticsActive">—</strong></article>
+      <article><span>Inactive this year</span><strong id="analyticsInactive">—</strong></article>
+      <article><span>Collected this year</span><strong id="analyticsCollections">—</strong></article>
+    </section>
+    <section class="member-overview-card admin-overview-actions"><div><div class="eyebrow form-eyebrow">QUICK ACCESS</div><h2>Admin workspace</h2><p>Open a section to manage BASITODA records and requests.</p></div><div class="member-quick-links"><button type="button" data-role-view="members">View masterlist</button><a href="./admin-approvals.html">Registration requests <span id="requestCount"></span></a><a href="./admin-change-requests.html">Member change requests <span id="changeRequestCount"></span></a></div></section>
+    </section>
+    <section class="role-view hidden" data-role-panel="members">
+    <div class="member-page-heading"><div class="eyebrow form-eyebrow">ADMIN RECORDS</div><h1>Member masterlist</h1><p>Search members, review annual butaw, and keep records up to date.</p></div>
+    <section class="members-panel" aria-labelledby="membersHeading">
+      <div class="members-heading">
+        <div><h2 id="membersHeading">Members</h2><p>Member ID is stored as text to preserve leading zeros. Use Print ID on a member row to create a wallet-size card with QR.</p></div>
+        <div class="members-heading-actions"><button class="secondary-action" id="exportMembersButton" type="button">Download Excel</button><button class="primary-action" id="newMemberButton" type="button"><span aria-hidden="true">＋</span> Add member</button></div>
+      </div>
+      <div class="members-toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="memberSearch" type="search" autocomplete="off" placeholder="Search name, ID, license, or terminal" aria-label="Search members"></label>
+        <button class="secondary-action" id="clearSearchButton" type="button">Clear</button>
+      </div>
+      <p class="table-message" id="memberMessage" role="status" aria-live="polite">Loading member records…</p>
+      <div class="table-scroll" id="tableScroll">
+        <table class="member-table">
+          <colgroup><col style="width:90px"><col style="width:76px"><col style="width:108px"><col style="width:108px"><col style="width:55px"><col style="width:130px"><col style="width:235px"><col style="width:150px"><col style="width:110px"><col style="width:200px"><col style="width:105px"><col style="width:72px"></colgroup>
+          <thead><tr><th>Date</th><th>ID number</th><th>Last name</th><th>First name</th><th>MI</th><th>License number</th><th>Address</th><th>Contact number</th><th>Terminal</th><th>Butaw collected this year</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+        <div class="table-empty hidden" id="emptyMembers"></div>
+      </div>
+      <div class="table-footer">
+        <span id="pageSummary">—</span>
+        <div class="pager"><button class="secondary-action" id="previousPage" type="button" disabled>Previous</button><button class="secondary-action" id="nextPage" type="button" disabled>Next</button></div>
+      </div>
+    </section>
+    </section>
+    <p class="privacy-note">Member information is private. Use this portal only with authorized BASITODA records.</p>
+  </main>
+  </div></div>
+
+  <dialog class="member-dialog" id="memberDialog" aria-labelledby="memberDialogTitle">
+    <form id="memberForm" novalidate>
+      <div class="dialog-heading"><div><div class="eyebrow form-eyebrow">MEMBER RECORD</div><h2 id="memberDialogTitle">Add member</h2></div><button class="dialog-close" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
+      <div class="member-fields">
+        <label>Date<input name="member_date" type="date"></label>
+        <label>ID number<input name="id_number" type="text" inputmode="numeric" maxlength="32" pattern="[0-9]{1,32}" placeholder="Assign later; keep leading zeros"></label>
+        <label>Body number<input name="body_number" type="text" maxlength="80" placeholder="Set once; leave blank if not assigned"></label>
+        <label>Last name<input name="last_name" type="text" maxlength="120" required></label>
+        <label>First name<input name="first_name" type="text" maxlength="120" required></label>
+        <label>Middle initial<input name="middle_initial" type="text" maxlength="5"></label>
+        <label>Position<input name="position" type="text" maxlength="120" placeholder="e.g., Operator, B.O.T. East"></label>
+        <label>License number<input name="license_number" type="text" maxlength="80"></label>
+        <label class="field-wide">Address<textarea name="address" rows="2" maxlength="500"></textarea></label>
+        <label>Contact number<input name="contact_number" type="tel" maxlength="40"></label>
+        <label>Assigned terminal<select name="area" required><option value="">Choose a terminal</option><option value="West">West</option><option value="Central">Central</option><option value="East">East</option></select></label>
+      </div>
+      <p class="dialog-message" id="dialogMessage" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-action" id="cancelDialogButton" type="button">Cancel</button><button class="primary-action" id="saveMemberButton" type="submit">Save member</button></div>
+    </form>
+  </dialog>
+
+
+  <dialog class="id-print-dialog" id="memberIdDialog" aria-labelledby="printDialogTitle">
+    <div class="id-print-toolbar"><div><div class="eyebrow form-eyebrow">MEMBER ID CARD</div><h2 id="printDialogTitle">Print member ID</h2><p>Standard wallet-size card · Print at 100% scale</p></div><button id="closeMemberIdDialog" class="dialog-close" type="button" aria-label="Close">×</button></div>
+    <article class="member-id-card" id="memberIdCard"><div class="id-card-top"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></div><div class="id-card-body"><div class="id-card-portrait"><img id="printIdPhoto" alt="Member portrait"><span id="printIdPhotoLabel">PHOTO</span></div><div class="id-card-person"><strong id="printIdName">Member name</strong><span class="id-card-number-label">ID NO.</span><b id="printIdNumber">—</b><span class="id-card-area-label">TERMINAL</span><b id="printIdArea">—</b><div class="id-card-dates"><div><span>DATE ISSUED</span><b id="printIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="printIdValid">—</b></div></div></div><div class="id-card-qr"><div id="printIdQr"></div><span>SCAN MEMBER QR</span></div></div><div class="id-card-footer"><span>BASITODA MEMBERSHIP CARD</span><span>Valid for one year from issue date</span></div></article>
+    <div class="id-print-actions"><button class="secondary-action" id="closeMemberIdDialogButton" type="button">Close</button><button class="primary-action" id="printMemberIdButton" type="button">Print ID</button></div>
+  </dialog>  <dialog class="member-dialog history-dialog" id="historyDialog" aria-labelledby="historyDialogTitle"><div class="dialog-heading"><div><div class="eyebrow form-eyebrow">AUDIT TRAIL</div><h2 id="historyDialogTitle">Member record history</h2><p id="historyMemberName"></p></div><button class="dialog-close" id="closeHistoryDialog" type="button" aria-label="Close">×</button></div><div id="historyRows" class="history-rows"></div><div class="dialog-actions"><button class="secondary-action" id="dismissHistoryDialog" type="button">Close</button></div></dialog>
+  <dialog class="member-dialog payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle">
+    <form id="paymentForm" novalidate>
+      <div class="dialog-heading"><div><div class="eyebrow form-eyebrow">DAILY BUTAW COLLECTIONS</div><h2 id="paymentDialogTitle">Record butaw payment</h2><p class="payment-member-name" id="paymentMemberName"></p></div><button class="dialog-close" id="closePaymentDialog" type="button" aria-label="Close">×</button></div>
+      <p class="payment-cutoff-hint">Annual cut-off: second week of December.</p>
+      <div class="payment-progress"><div class="payment-progress-copy"><b id="paymentProgressCount">PHP 0 collected this year</b><span id="paymentProgressAmount">Current-year total</span></div><div class="payment-progress-track"><span id="paymentProgressBar"></span></div></div>
+      <div class="member-fields payment-fields">
+        <label>Daily collection amount (PHP 5 increments)<input name="amount_pesos" type="number" min="5" step="5" inputmode="numeric" required></label>
+        <label>Payment date<input name="payment_date" type="date" required></label>
+        <label class="field-wide">Receipt reference (optional)<input name="receipt_reference" type="text" maxlength="100" placeholder="Official receipt or collection reference"></label>
+      </div>
+      <p class="payment-total" id="paymentTotal">Payment total: ₱0</p>
+      <p class="dialog-message" id="paymentMessage" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-action" id="cancelPaymentDialog" type="button">Cancel</button><button class="primary-action" id="savePaymentButton" type="submit">Save butaw</button></div>
+      <section class="payment-history"><h3>Recent payment records</h3><div id="paymentHistory"><p>Loading records…</p></div></section>
+    </form>
+  </dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="./src/supabase-config.js?v=20261129-2"></script>
+  <script src="./src/form-formatting.js?v=20261201-1"></script>
+  <script src="./src/role-shell.js"></script>
+  <script src="./src/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+.hidden{display:none!important}.optional{font-size:10px;font-weight:500;color:#929aa5}.account-switch{margin:17px 0 0;text-align:center;color:#818996;font-size:12px}.account-switch button{border:0;padding:0;background:none;color:var(--red);font:700 12px 'DM Sans',sans-serif;cursor:pointer}.registration-fields{animation:appear .15s ease-out}@keyframes appear{from{opacity:.3;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}.forgot-password{display:block;margin:12px 0 0 auto;border:0;background:none;color:#687382;font:600 11px 'DM Sans',sans-serif;cursor:pointer}.forgot-password:hover{color:var(--red)}.forgot-password:disabled{opacity:.55;cursor:wait}
+.registration-note{margin:0 0 12px;padding:10px 11px;border:1px solid #f4d4d5;border-radius:8px;background:#fff8f8;color:#6f7782;font-size:11px;line-height:1.5}
+.registration-group{margin:9px 0;border:1px solid #e6e9ed;border-radius:9px;background:#fff;overflow:hidden}
+.registration-group summary{padding:11px 12px;color:#273140;font-size:12px;font-weight:700;cursor:pointer;list-style:none}
+.registration-group summary::-webkit-details-marker{display:none}.registration-group summary:after{content:'+';float:right;color:#ed171f;font-size:16px;line-height:12px}.registration-group[open] summary:after{content:'−'}
+.registration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;padding:0 11px 12px;border-top:1px solid #eef0f2}
+.registration-fields label{display:block;margin:11px 0 0;color:#303947;font-size:10px;font-weight:700}
+.registration-grid input,.registration-grid select,.registration-grid textarea{display:block;width:100%;min-width:0;min-height:39px;margin-top:5px;padding:8px 9px;border:1px solid #dfe3e8;border-radius:7px;background:#fff;color:#17202c;font:12px 'DM Sans',Arial,sans-serif}
+.registration-grid textarea{resize:vertical}.registration-grid input:focus,.registration-grid select:focus,.registration-grid textarea:focus{outline:0;border-color:#ed777c;box-shadow:0 0 0 3px #ed171f12}
+.field-full{grid-column:1/-1}.required-mark{color:#ed171f}.privacy-consent{display:flex!important;align-items:flex-start;gap:9px;margin:13px 0 3px!important;color:#687382!important;font-size:10px!important;font-weight:500!important;line-height:1.5}.privacy-consent input{flex:none;width:16px;height:16px;margin:1px 0 0;accent-color:#ed171f}
+@media(max-width:430px){.registration-grid{grid-template-columns:1fr}.field-full{grid-column:auto}.registration-note{font-size:10px}}
+
+/* Responsive registration sheet: wide form on laptops, fewer columns on smaller screens. */
+body.registration-mode .login-layout{grid-template-columns:minmax(250px,32%) minmax(0,1fr)}
+body.registration-mode .form-panel{justify-content:flex-start}
+body.registration-mode .form-wrap{width:min(100%,900px);margin:auto}
+body.registration-mode .registration-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.registration-mode .field-full{grid-column:1/-1}
+@media(min-width:761px) and (max-width:1100px){
+  body.registration-mode .login-layout{grid-template-columns:minmax(230px,31%) minmax(0,1fr)}
+  body.registration-mode .registration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body.registration-mode .login-layout{grid-template-columns:1fr}
+  body.registration-mode .brand-panel{display:none}
+  body.registration-mode .form-panel{min-height:100svh;padding:22px clamp(18px,5vw,34px)}
+  body.registration-mode .form-wrap{width:min(100%,760px)}
+  body.registration-mode .registration-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  body.registration-mode .registration-grid{grid-template-columns:1fr}
+  body.registration-mode .field-full{grid-column:auto}
+  body.registration-mode .form-panel{padding:20px 16px}
+  body.registration-mode .registration-group summary{font-size:11px}
+}
+.account-switch a{color:var(--red);font:700 12px 'DM Sans',sans-serif;text-decoration:none}.account-switch a:hover{text-decoration:underline}

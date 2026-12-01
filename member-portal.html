@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d91f2b"><meta name="description" content="Your BASITODA member account and annual butaw status.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./src/styles.css"><link rel="stylesheet" href="./src/dashboard.css"><link rel="stylesheet" href="./src/experience.css"><title>My BASITODA account</title>
+</head>
+<body class="dashboard-body member-portal-body" data-role="member">
+<main class="dashboard-card member-loading-card" id="loadingCard"><img class="dashboard-logo" src="./assets/logo.jpg" alt=""><div class="eyebrow form-eyebrow">MEMBER PORTAL</div><h1 id="loadingTitle">Loading your account…</h1><p id="loadingMessage" class="form-intro">Checking your BASITODA access.</p></main>
+<main class="member-app-shell hidden" id="memberMain">
+  <aside class="member-sidebar" aria-label="Member navigation">
+    <button class="member-mobile-menu-toggle" id="memberMobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="memberSidebarContent"><span></span><span></span><span></span></button>
+    <a class="member-sidebar-brand" href="./member-portal.html"><img src="./assets/logo.jpg" alt=""><span>BASITODA<small>MEMBER PORTAL</small></span></a>
+    <div class="member-sidebar-content" id="memberSidebarContent">
+      <div class="member-sidebar-label">WORKSPACE</div>
+      <nav class="member-sidebar-nav">
+        <button type="button" data-member-view="overview" aria-current="page"><span aria-hidden="true">⌂</span>Overview</button>
+        <button type="button" data-member-view="account"><span aria-hidden="true">◎</span>Account</button>
+        <button type="button" data-member-view="id"><span aria-hidden="true">▣</span>Member ID</button>
+        <button type="button" data-member-view="butaw"><span aria-hidden="true">₱</span>Butaw</button>
+        <button type="button" data-member-view="requests"><span aria-hidden="true">↗</span>Requests</button>
+      </nav>
+      <div class="member-profile-menu" id="memberProfileMenu">
+        <button class="member-sidebar-foot member-profile-trigger" id="memberProfileToggle" type="button" aria-expanded="false" aria-controls="memberProfilePopover">
+          <span class="member-sidebar-avatar" id="memberSidebarInitials">M</span><span class="member-profile-name"><strong id="memberSidebarName">Member</strong><small>Member account</small></span><span class="member-profile-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="member-profile-popover" id="memberProfilePopover" hidden>
+          <span class="member-profile-caption">SIGNED IN AS</span><strong class="member-profile-email" id="memberEmail"></strong>
+          <button class="member-profile-signout" id="memberLogout" type="button"><span aria-hidden="true">↪</span>Sign out</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="member-workspace">
+    <div class="member-content">
+      <section class="member-view active" data-member-panel="overview" aria-labelledby="memberWelcome">
+        <div class="member-portal-welcome member-overview-welcome"><div><div class="eyebrow form-eyebrow">YOUR MEMBERSHIP</div><h1 id="memberWelcome">Welcome</h1><p id="memberStatusMessage" class="form-intro">Your BASITODA membership at a glance.</p></div><div class="member-today-chip"><span>TODAY</span><strong id="overviewToday">—</strong></div></div>
+        <div class="member-analytics" aria-label="Membership summary">
+          <article><span>MEMBERSHIP STATUS</span><strong id="overviewMembershipStatus">—</strong><small>Based on this year's butaw</small></article>
+          <article><span>BUTAW THIS YEAR</span><strong id="overviewButawTotal">PHP —</strong><small>Active at PHP 150 paid this year</small></article>
+          <article><span>REMAINING</span><strong id="overviewButawRemaining">PHP —</strong><small>To reach active status</small></article>
+          <article><span>MEMBER SINCE</span><strong id="overviewMemberSince">—</strong><small>Your BASITODA record</small></article>
+        </div>
+        <section class="member-overview-card"><div><div class="eyebrow form-eyebrow">QUICK ACCESS</div><h2>What would you like to do?</h2><p>Open a section to manage your membership information.</p></div><div class="member-quick-links"><button type="button" data-member-view="account">View account</button><button type="button" data-member-view="id">View member ID</button><button type="button" data-member-view="butaw">View butaw</button><button type="button" data-member-view="requests">Request a change</button></div></section>
+      </section>
+      <section class="member-view hidden" data-member-panel="account" aria-labelledby="myMemberHeading">
+        <div class="member-page-heading"><div class="eyebrow form-eyebrow">ACCOUNT</div><h1 id="myMemberHeading">Membership information</h1><p id="memberRecordMessage" class="member-record-message" role="status" aria-live="polite">Loading your record…</p></div>
+        <section class="member-portal-panel member-account-panel"><div class="member-panel-heading"><div><div class="eyebrow form-eyebrow">PROFILE DETAILS</div><h2>Your account</h2></div><span class="membership-badge" id="membershipBadge">Loading</span></div><div class="member-info-grid" id="memberRecordDetails"></div></section>
+        <section class="member-portal-panel member-photo-panel"><form id="memberPhotoForm" class="member-photo-form"><div><div class="eyebrow form-eyebrow">PROFILE PHOTO</div><h2>Your member picture</h2><p>Upload a clear portrait with a plain white background. JPG, PNG, or WEBP, up to 5 MB.</p></div><div class="member-photo-actions"><div class="member-photo-frame"><img id="memberPhotoPreview" class="member-photo-preview" alt="Your member portrait" hidden><div class="member-photo-empty" id="memberPhotoEmpty"><span>+</span><strong>Portrait photo</strong><small>Plain white background</small></div></div><input id="memberPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="secondary-action" id="uploadMemberPhoto" type="submit">Upload picture</button><p id="memberPhotoMessage" class="member-record-message" role="status" aria-live="polite"></p></div></form></section>
+      </section>
+      <section class="member-view hidden" data-member-panel="id" aria-labelledby="memberIdHeading">
+        <div class="member-page-heading"><div class="eyebrow form-eyebrow">MEMBERSHIP CARD</div><h1 id="memberIdHeading">Your BASITODA ID</h1><p>Admin prints and issues this card. Its QR code lets Task Force view your member record.</p></div>
+        <section class="member-portal-panel member-id-panel"><article class="member-id-card member-digital-id"><div class="id-card-top"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></div><div class="id-card-body"><div class="id-card-portrait"><img id="memberIdPhoto" alt="Member portrait" hidden><span id="memberIdPhotoLabel">PHOTO</span></div><div class="id-card-person"><strong id="memberIdName">Member name</strong><span class="id-card-number-label">ID NO.</span><b id="memberIdNumber">Not assigned</b><span class="id-card-area-label">TERMINAL</span><b id="memberIdArea">—</b><div class="id-card-dates"><div><span>DATE ISSUED</span><b id="memberIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="memberIdValid">—</b></div></div></div><div class="id-card-qr"><div id="memberIdQr"></div><span>SCAN MEMBER QR</span></div></div><div class="id-card-footer"><span>BASITODA MEMBERSHIP CARD</span><span>Valid for one year from issue date</span></div></article><p class="member-id-note">If your photo or member number is missing, contact the BASITODA Admin.</p></section>
+      </section>
+      <section class="member-view hidden" data-member-panel="butaw" aria-labelledby="memberButawHeading">
+        <div class="member-page-heading"><div class="eyebrow form-eyebrow">DAILY CONTRIBUTION</div><h1 id="memberButawHeading">Butaw</h1><p>Track daily PHP 5 collections. You become active after paying at least PHP 150 during the calendar year.</p></div>
+        <section class="member-portal-panel butaw-member-panel"><div class="eyebrow form-eyebrow">CURRENT YEAR</div><h2>Your butaw this year</h2><div class="member-butaw-amount"><strong id="memberButawTotal">PHP —</strong><span id="memberButawRemaining">Loading annual total…</span></div><div class="member-butaw-track" role="progressbar" aria-label="Annual butaw progress" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0"><span id="memberButawBar"></span></div><p>PHP 5 is collected daily. You become active after paying at least PHP 150 within the calendar year. Daily payments continue after reaching PHP 150.</p><div class="member-payment-history"><h3>My payment history</h3><div id="memberPaymentHistory">Loading…</div></div></section>
+      </section>
+      <section class="member-view hidden" data-member-panel="requests" aria-labelledby="memberChangeHeading">
+        <div class="member-page-heading"><div class="eyebrow form-eyebrow">PROFILE UPDATES</div><h1 id="memberChangeHeading">Requests</h1><p>Request an update to your member information. Admin approval is required before changes take effect.</p></div>
+        <section class="member-portal-panel"><form id="memberChangeRequestForm" class="member-change-form"><div class="member-info-grid"><label>First name<input name="first_name" maxlength="120"></label><label>Last name<input name="last_name" maxlength="120"></label><label>Middle name / initial<input name="middle_initial" maxlength="5"></label><label>License number<input name="license_number" maxlength="100"></label><label class="field-wide">Address<textarea name="address" rows="2" maxlength="500"></textarea></label><label>Contact number<input name="contact_number" type="tel" maxlength="40"></label><label>Assigned terminal<select name="area"><option value="">Choose a terminal</option><option value="West">West</option><option value="Central">Central</option><option value="East">East</option></select></label></div><p class="member-record-message">Member ID and payment history cannot be changed here. Terminal changes require Admin approval.</p><button class="secondary-action" type="submit">Send change request</button><p id="memberChangeMessage" class="member-record-message" role="status" aria-live="polite"></p></form><div class="member-change-history"><h2>Request history</h2><div id="memberChangeHistory"></div></div></section>
+      </section>
+      <p class="member-portal-footnote">For account assistance, contact an authorized BASITODA Admin.</p>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="./src/supabase-config.js?v=20261129-4"></script><script src="./src/form-formatting.js?v=20261201-1"></script><script src="./src/role-shell.js"></script><script src="./src/member-portal.js"></script>
+</body></html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ed171f">
+  <meta name="description" content="BASITODA membership and driver/operator registration application.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/register.css">
+  <link rel="stylesheet" href="./src/experience.css">
+  <title>Membership Application | BASITODA</title>
+</head>
+<body class="registration-page">
+  <header class="registration-topbar">
+    <a class="registration-brand" href="./index.html"><img src="./assets/logo.jpg" alt=""><span>BASITODA<small>CONFEDERATED BASITODA, INC.</small></span></a>
+  </header>
+  <main class="registration-shell">
+    <section class="registration-intro">
+      <div class="eyebrow form-eyebrow">NEW MEMBERSHIP</div>
+      <h1>Drivers &amp; Operators<br>Information Sheet</h1>
+      <p>Complete the application in four short sections. BASITODA Admin will review your information and assign your account access.</p>
+    </section>
+    <section class="registration-card" aria-labelledby="applicationTitle">
+      <div class="application-heading"><div><h2 id="applicationTitle">Membership application</h2><p>Fields marked <b>*</b> are required.</p></div><span class="secure-chip">Private application</span></div>
+      <nav class="stepper" id="stepper" aria-label="Application steps">
+        <button class="step-indicator current" type="button" data-go-step="0" aria-current="step"><span>1</span><b>Personal</b></button>
+        <i></i><button class="step-indicator" type="button" data-go-step="1"><span>2</span><b>Address</b></button>
+        <i></i><button class="step-indicator" type="button" data-go-step="2"><span>3</span><b>Operator</b></button>
+        <i></i><button class="step-indicator" type="button" data-go-step="3"><span>4</span><b>License &amp; account</b></button>
+      </nav>
+      <p class="step-count" id="stepCount" aria-live="polite">Step 1 of 4 · Personal information</p>
+      <form id="registrationForm" novalidate>
+        <fieldset class="application-step" data-step-panel="0">
+          <legend>Applicant and personal information</legend>
+          <div class="application-grid">
+            <label>Last name <b>*</b><input name="last_name" type="text" maxlength="120" autocomplete="family-name" required></label>
+            <label>First name <b>*</b><input name="first_name" type="text" maxlength="120" autocomplete="given-name" required></label>
+            <label>Middle name<input name="middle_name" type="text" maxlength="120" autocomplete="additional-name"></label>
+            <label>Member ID <span>(if available)</span><input name="member_id" type="text" inputmode="numeric" maxlength="32" placeholder="Leading zeros are kept"></label>
+            <label>Applicant category <b>*</b><select name="applicant_type" required><option value="">Choose one</option><option value="operator">Operator</option><option value="driver">Driver</option><option value="both">Operator and Driver</option><option value="task_force">Task Force</option></select><small class="field-hint">Portal access is assigned by Admin after review.</small></label>
+            <label>Assigned terminal <b>*</b><select name="area" required><option value="">Choose a terminal</option><option value="West">West</option><option value="Central">Central</option><option value="East">East</option></select><small class="field-hint">Choose the terminal where you will be based.</small></label>
+            <label>Age<input name="age" type="number" min="1" max="120" inputmode="numeric"></label>
+            <label>Date of birth<input name="birth_date" type="date"></label>
+            <label>Place of birth<input name="birth_place" type="text" maxlength="180"></label>
+            <label>Precinct number<input name="precinct_number" type="text" maxlength="40"></label>
+            <label>Civil status<input name="civil_status" type="text" maxlength="40"></label>
+            <label>Weight<input name="weight" type="text" maxlength="30" placeholder="e.g., 65 kg"></label>
+            <label>Height<input name="height" type="text" maxlength="30" placeholder="e.g., 165 cm"></label>
+            <label>Dialect<input name="dialect" type="text" maxlength="120"></label>
+            <label>Highest educational attainment<input name="education_attainment" type="text" maxlength="160"></label>
+            <label>Name of spouse<input name="spouse_name" type="text" maxlength="180"></label>
+            <label>Spouse age<input name="spouse_age" type="number" min="1" max="120" inputmode="numeric"></label>
+            <label>Number of siblings/children<input name="siblings_children" type="text" maxlength="40"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="application-step hidden" data-step-panel="1">
+          <legend>Address and contact information</legend>
+          <div class="application-grid">
+            <label class="wide-field">Current address <b>*</b><textarea name="current_address" rows="3" maxlength="500" autocomplete="street-address" required></textarea></label>
+            <label class="wide-field">Provincial address<textarea name="provincial_address" rows="3" maxlength="500"></textarea></label>
+            <label>Contact number <b>*</b><input name="contact_number" type="tel" maxlength="40" autocomplete="tel" required></label>
+            <label>Office<input name="employment_office" type="text" maxlength="160"></label>
+            <label>Position<input name="employment_position" type="text" maxlength="160"></label>
+            <label>Income<input name="monthly_income" type="text" maxlength="60"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="application-step hidden" data-step-panel="2">
+          <legend>Operator and vehicle information</legend>
+          <p class="step-help">If you are applying as a driver only, you may leave these fields blank.</p>
+          <div class="application-grid">
+            <label>Sidecar number<input name="sidecar_number" type="text" maxlength="80"></label>
+            <label>Type of motorcycle<input name="motorcycle_type" type="text" maxlength="120"></label>
+            <label>Model year<input name="model_year" type="text" maxlength="12"></label>
+            <label>Serial/motor number<input name="motor_serial_number" type="text" maxlength="120"></label>
+            <label>Chassis number<input name="chassis_number" type="text" maxlength="120"></label>
+            <label>Certificate of registration number<input name="certificate_registration_number" type="text" maxlength="120"></label>
+            <label>Plate number<input name="plate_number" type="text" maxlength="40"></label>
+            <label>Official receipt number<input name="official_receipt_number" type="text" maxlength="120"></label>
+            <label>Date of last registration<input name="last_registration_date" type="date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="application-step hidden" data-step-panel="3">
+          <legend>Driver license and account information</legend>
+          <p class="step-help">If you are applying as an operator only, you may leave the license fields blank.</p>
+          <div class="application-grid">
+            <label>Type of driver's license<input name="license_type" type="text" maxlength="100"></label>
+            <label>License number<input name="license_number" type="text" maxlength="100"></label>
+            <label>Restriction code<input name="restriction_code" type="text" maxlength="60"></label>
+            <label>Date issued/renewed<input name="license_issued_renewed" type="date"></label>
+            <label>Expiration date<input name="license_expiration_date" type="date"></label>
+            <label>Email address <b>*</b><input name="email" type="email" autocomplete="email" required></label>
+            <label>Password <b>*</b><input name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="passwordHelp"></label>
+            <p class="input-help" id="passwordHelp">Use at least 8 characters. Keep your password private.</p>
+            <label class="consent-row"><input name="privacy_consent" type="checkbox" required><span>I certify that the information I submitted is accurate and allow BASITODA to use it to review this registration request. <b>*</b></span></label>
+          </div>
+        </fieldset>
+
+        <p class="registration-message" id="registrationMessage" role="status" aria-live="polite"></p>
+        <div class="step-actions">
+          <button class="secondary-step-button hidden" id="previousStep" type="button">← Back</button>
+          <a class="cancel-application" href="./index.html" id="cancelApplication">Cancel</a>
+          <button class="primary-step-button" id="nextStep" type="button">Continue <span aria-hidden="true">→</span></button>
+          <button class="primary-step-button hidden" id="submitApplication" type="submit">Submit application <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <section class="application-success hidden" id="applicationSuccess" aria-live="polite">
+        <span class="success-mark" aria-hidden="true">✓</span><h2>Application submitted</h2>
+        <p>Check your email to verify your address. BASITODA Admin will review the application and assign access. You can sign in after approval.</p>
+        <a class="primary-step-button success-link" href="./index.html">Return to sign in</a>
+      </section>
+    </section>
+    <p class="registration-footnote">BASITODA uses these details to review your registration. Do not use this form for another person's information.</p>
+    <p class="registration-signin-bottom">Already registered? <a href="./index.html">Sign in</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./src/supabase-config.js?v=20261129-4"></script>
+  <script src="./src/form-formatting.js?v=20261201-1"></script>
+  <script src="./src/register.js"></script>
+</body>
+</html>
