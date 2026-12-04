@@ -312,3 +312,25 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   #memberIdDialog .id-front-qr{padding:2% 0!important}
   #memberIdDialog .id-back-note{margin:auto 2% 7%!important}
 }
+/* Professional, separated front and back previews with readable field spacing. */
+#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{gap:16px;overflow:visible;border:0;background:transparent;box-shadow:none}
+.member-digital-id-sheet .id-face,#memberIdDialog .id-face{border:1px solid #dbe3ec;border-radius:14px;background:linear-gradient(145deg,#fff 0%,#fff 82%,#fff8f8 100%);box-shadow:0 7px 20px #14203312}
+.member-digital-id-sheet .id-face-front,#memberIdDialog .id-face-front{border:1px solid #dbe3ec}
+.member-digital-id-sheet .id-brand,#memberIdDialog .id-brand{gap:9px;padding-bottom:9px}
+.member-digital-id-sheet .id-front-identity,#memberIdDialog .id-front-identity{gap:12px;padding:14px 2px 8px}
+.member-digital-id-sheet .id-front-name,#memberIdDialog .id-front-name{padding:7px 10px}
+.member-digital-id-sheet .id-front-meta,#memberIdDialog .id-front-meta{gap:10px 14px;padding:12px 2px;border-top:1px solid #e5e9ef}
+.member-digital-id-sheet .id-back-fields,#memberIdDialog .id-back-fields{align-content:start;gap:12px 14px;padding:18px 16px 8px}
+.member-digital-id-sheet .id-back-fields>div,#memberIdDialog .id-back-fields>div{padding-bottom:8px}
+.member-digital-id-sheet .id-back-fields .wide,#memberIdDialog .id-back-fields .wide{min-height:0}
+.member-digital-id-sheet .id-back-fields b,#memberIdDialog .id-back-fields b{line-height:1.35;overflow-wrap:anywhere}
+.member-digital-id-sheet .id-back-note,#memberIdDialog .id-back-note{margin:14px 16px 10px;padding:12px 14px;border-radius:0 8px 8px 0}
+.member-digital-id-sheet .id-footer,#memberIdDialog .id-footer{margin-top:12px;padding:10px 12px}
+@media print{
+  #memberIdDialog .member-id-sheet{gap:0}
+  #memberIdDialog .id-face{border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+  #memberIdDialog .id-back-fields{gap:5% 5%;padding:7% 2% 2%}
+  #memberIdDialog .id-back-fields>div{padding-bottom:2%}
+  #memberIdDialog .id-back-note{margin:auto 2% 7%;padding:4%;border-radius:0}
+  #memberIdDialog .id-footer{margin-top:auto;padding:2% 0}
+}
