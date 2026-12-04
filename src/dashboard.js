@@ -67,8 +67,8 @@
     const statusCell = document.createElement('td');
     statusCell.dataset.label = 'Status';
     const badge = document.createElement('span');
-    badge.className = 'membership-badge ' + (paidThisYear >= 150 ? 'active' : 'inactive');
-    badge.textContent = paidThisYear >= 150 ? 'Active' : 'Inactive';
+    badge.className = 'membership-badge ' + (paidThisYear >= 800 ? 'active' : 'inactive');
+    badge.textContent = paidThisYear >= 800 ? 'Active' : 'Inactive';
     statusCell.append(badge);
     row.append(paymentCell, statusCell);
     const actions = document.createElement('td');
@@ -388,10 +388,10 @@
     document.querySelector('#paymentMemberName').textContent = `${member.first_name} ${member.last_name} · ID ${member.id_number}`;
     const currentYear = new Date().getFullYear();
     const paid = Number(member.butaw_year) === currentYear ? Number(member.butaw_paid_amount || 0) : 0;
-    const remaining = Math.max(0, 150 - paid);
+    const remaining = Math.max(0, 800 - paid);
     document.querySelector('#paymentProgressCount').textContent = 'PHP ' + paid + ' collected this year (' + currentYear + ')';
     document.querySelector('#paymentProgressAmount').textContent = remaining ? 'PHP ' + remaining + ' to active status · daily collections continue' : 'Active threshold reached · continue recording daily collections';
-    document.querySelector('#paymentProgressBar').style.width = Math.min(100, paid / 150 * 100) + '%';
+    document.querySelector('#paymentProgressBar').style.width = Math.min(100, paid / 800 * 100) + '%';
     paymentForm.elements.amount_pesos.removeAttribute('max');
     paymentForm.elements.amount_pesos.disabled = false;
     paymentForm.elements.payment_date.value = localDateValue();
