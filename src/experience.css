@@ -275,8 +275,8 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
 .member-analytics article.status-inactive:before{background:#fff0f1;color:#b51e2a}
 
 /* Two full-size portrait sides: preview side-by-side, print one side per duplex page. */
-#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:3/5;border-radius:8px}#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 40px))}.member-digital-id.member-digital-id-sheet{width:min(540px,100%)}
-.member-digital-id-sheet .id-face,#memberIdDialog .id-face{box-sizing:border-box;display:flex;flex:none;width:auto;height:auto;min-height:0;aspect-ratio:3/10;overflow:hidden}
+#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:6/5;border-radius:8px}#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 40px))}.member-digital-id.member-digital-id-sheet{width:min(540px,100%)}
+.member-digital-id-sheet .id-face,#memberIdDialog .id-face{box-sizing:border-box;display:flex;flex:none;width:auto;height:auto;min-height:0;aspect-ratio:3/5;overflow:hidden}
 .member-digital-id-sheet .id-face-front,#memberIdDialog .id-face-front{border-right:1px dashed #9da9b9;border-bottom:0}
 @media(max-width:600px){#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 28px))}.member-digital-id.member-digital-id-sheet{width:100%}}
 @media print{
