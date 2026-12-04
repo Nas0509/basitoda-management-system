@@ -334,3 +334,12 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   #memberIdDialog .id-back-note{margin:auto 2% 7%;padding:4%;border-radius:0}
   #memberIdDialog .id-footer{margin-top:auto;padding:2% 0}
 }
+/* Give each preview side its own clear card edge and breathing room. */
+#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{column-gap:30px;overflow:visible;border:0!important;background:transparent!important;box-shadow:none!important}
+.member-digital-id-sheet .id-face-front,#memberIdDialog .id-face-front{border-right:1px solid #dbe3ec!important}
+.member-digital-id-sheet .id-back-fields,#memberIdDialog .id-back-fields{row-gap:22px}
+.member-digital-id-sheet .id-back-fields b,#memberIdDialog .id-back-fields b{line-height:1.45}
+@media print{
+  #memberIdDialog .member-id-sheet{column-gap:0!important}
+  #memberIdDialog .id-face-front{border-right:0!important}
+}
