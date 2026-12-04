@@ -275,8 +275,8 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
 .member-analytics article.status-inactive:before{background:#fff0f1;color:#b51e2a}
 
 /* Two full-size portrait sides: preview side-by-side, print one side per duplex page. */
-#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:6/5;border-radius:8px}#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 40px))}.member-digital-id.member-digital-id-sheet{width:min(540px,100%)}
-.member-digital-id-sheet .id-face,#memberIdDialog .id-face{box-sizing:border-box;display:flex;flex:none;width:auto;height:auto;min-height:0;aspect-ratio:3/5;overflow:hidden}
+#memberIdDialog .member-id-sheet,.member-digital-id.member-digital-id-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;aspect-ratio:auto;border-radius:8px}#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 40px))}.member-digital-id.member-digital-id-sheet{width:min(540px,100%)}
+.member-digital-id-sheet .id-face,#memberIdDialog .id-face{box-sizing:border-box;display:flex;flex:none;width:auto;height:auto;min-height:0;aspect-ratio:auto;align-self:stretch;overflow:hidden}
 .member-digital-id-sheet .id-face-front,#memberIdDialog .id-face-front{border-right:1px dashed #9da9b9;border-bottom:0}
 @media(max-width:600px){#memberIdDialog .member-id-sheet{width:min(540px,calc(100vw - 28px))}.member-digital-id.member-digital-id-sheet{width:100%}}
 @media print{
@@ -301,4 +301,14 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   #memberIdDialog .id-front-qr canvas,#memberIdDialog .id-front-qr img{width:24mm!important;height:24mm!important}
   #memberIdDialog .id-front-qr>span,#memberIdDialog .id-footer{font-size:6pt!important}
   #memberIdDialog .id-back-note{font-size:8pt!important}
+}
+/* Viewing cards use only the space their information needs; print retains full size. */
+.member-digital-id-sheet .id-photo,#memberIdDialog .id-photo{height:100px;min-height:0}
+.member-digital-id-sheet .id-front-meta,#memberIdDialog .id-front-meta{margin-top:12px}
+.member-digital-id-sheet .id-front-qr,#memberIdDialog .id-front-qr{padding:7px 0}
+.member-digital-id-sheet .id-back-note,#memberIdDialog .id-back-note{margin:14px 2% 5%}
+@media print{
+  #memberIdDialog .id-front-meta{margin-top:auto!important}
+  #memberIdDialog .id-front-qr{padding:2% 0!important}
+  #memberIdDialog .id-back-note{margin:auto 2% 7%!important}
 }
