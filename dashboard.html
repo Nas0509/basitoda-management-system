@@ -67,7 +67,7 @@
     <div class="member-page-heading"><div class="eyebrow form-eyebrow">ADMIN RECORDS</div><h1>Member masterlist</h1><p>Search members, review annual butaw, and keep records up to date.</p></div>
     <section class="members-panel" aria-labelledby="membersHeading">
       <div class="members-heading">
-        <div><h2 id="membersHeading">Members</h2><p>Member ID is stored as text to preserve leading zeros. Use Print ID on a member row to create a wallet-size card with QR.</p></div>
+        <div><h2 id="membersHeading">Members</h2><p>Member ID is stored as text to preserve leading zeros. Print ID creates a portrait, back-to-back 9 × 30 cm ID sheet with QR.</p></div>
         <div class="members-heading-actions"><button class="secondary-action" id="exportMembersButton" type="button">Download Excel</button><button class="primary-action" id="newMemberButton" type="button"><span aria-hidden="true">＋</span> Add member</button></div>
       </div>
       <div class="members-toolbar">
@@ -116,8 +116,23 @@
 
 
   <dialog class="id-print-dialog" id="memberIdDialog" aria-labelledby="printDialogTitle">
-    <div class="id-print-toolbar"><div><div class="eyebrow form-eyebrow">MEMBER ID CARD</div><h2 id="printDialogTitle">Print member ID</h2><p>Standard wallet-size card · Print at 100% scale</p></div><button id="closeMemberIdDialog" class="dialog-close" type="button" aria-label="Close">×</button></div>
-    <article class="member-id-card" id="memberIdCard"><div class="id-card-top"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></div><div class="id-card-body"><div class="id-card-portrait"><img id="printIdPhoto" alt="Member portrait"><span id="printIdPhotoLabel">PHOTO</span></div><div class="id-card-person"><strong id="printIdName">Member name</strong><span class="id-card-number-label">ID NO.</span><b id="printIdNumber">—</b><span class="id-card-area-label">TERMINAL</span><b id="printIdArea">—</b><div class="id-card-dates"><div><span>DATE ISSUED</span><b id="printIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="printIdValid">—</b></div></div></div><div class="id-card-qr"><div id="printIdQr"></div><span>SCAN MEMBER QR</span></div></div><div class="id-card-footer"><span>BASITODA MEMBERSHIP CARD</span><span>Valid for one year from issue date</span></div></article>
+    <div class="id-print-toolbar"><div><div class="eyebrow form-eyebrow">MEMBER ID CARD</div><h2 id="printDialogTitle">Print member ID</h2><p>Portrait · 9 × 30 cm · Front and back</p></div><button id="closeMemberIdDialog" class="dialog-close" type="button" aria-label="Close">×</button></div>
+    <article class="member-id-card member-id-sheet" id="memberIdCard">
+      <section class="id-face id-face-front" aria-label="Front of member ID">
+        <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></header>
+        <div class="id-front-identity"><div class="id-photo"><img id="printIdPhoto" alt="Member portrait"><span id="printIdPhotoLabel">MEMBER PHOTO</span></div><div class="id-front-numbers"><div><span>ID NO.</span><b id="printIdNumber">—</b></div><div><span>BODY NO.</span><b id="printIdBodyNumber">—</b></div></div></div>
+        <div class="id-front-name"><span>THIS IS TO CERTIFY THAT</span><strong id="printIdName">Member name</strong><b id="printIdPosition">BASITODA MEMBER</b><p>is a bona fide member of the Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association (BASITODA), Inc.</p></div>
+        <div class="id-front-meta"><div><span>TERMINAL</span><b id="printIdArea">—</b></div><div><span>DATE ISSUED</span><b id="printIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="printIdValid">—</b></div></div>
+        <div class="id-front-qr"><div id="printIdQr"></div><span>SCAN TO VERIFY MEMBERSHIP</span></div>
+        <footer class="id-footer"><span>BASITODA MEMBERSHIP CARD</span><span>VALID FOR ONE YEAR</span></footer>
+      </section>
+      <section class="id-face id-face-back" aria-label="Back of member ID">
+        <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER INFORMATION</span></div></header>
+        <div class="id-back-fields"><div class="wide"><span>ADDRESS</span><b id="printIdAddress">—</b></div><div><span>CONTACT NUMBER</span><b id="printIdContact">—</b></div><div><span>DRIVER LICENSE NO.</span><b id="printIdLicense">—</b></div><div><span>POSITION</span><b id="printIdBackPosition">—</b></div><div><span>ASSIGNED TERMINAL</span><b id="printIdBackArea">—</b></div><div><span>MEMBER ID</span><b id="printIdBackNumber">—</b></div><div><span>BODY NUMBER</span><b id="printIdBackBodyNumber">—</b></div></div>
+        <p class="id-back-note">This identification card belongs to the member named on the front. For membership verification, scan the QR code on the front of this card.</p>
+        <footer class="id-footer"><span>BASITODA MEMBER INFORMATION</span><span>PLEASE RETURN IF FOUND</span></footer>
+      </section>
+    </article>
     <div class="id-print-actions"><button class="secondary-action" id="closeMemberIdDialogButton" type="button">Close</button><button class="primary-action" id="printMemberIdButton" type="button">Print ID</button></div>
   </dialog>  <dialog class="member-dialog history-dialog" id="historyDialog" aria-labelledby="historyDialogTitle"><div class="dialog-heading"><div><div class="eyebrow form-eyebrow">AUDIT TRAIL</div><h2 id="historyDialogTitle">Member record history</h2><p id="historyMemberName"></p></div><button class="dialog-close" id="closeHistoryDialog" type="button" aria-label="Close">×</button></div><div id="historyRows" class="history-rows"></div><div class="dialog-actions"><button class="secondary-action" id="dismissHistoryDialog" type="button">Close</button></div></dialog>
   <dialog class="member-dialog payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle">

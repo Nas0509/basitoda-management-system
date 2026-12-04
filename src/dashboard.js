@@ -182,12 +182,18 @@
     const titleCase=value=>String(value||'').trim().toLocaleLowerCase().replace(/(^|[\s'-])([a-z])/g,(_,separator,letter)=>separator+letter.toLocaleUpperCase());
     const lastName=titleCase(member.last_name),firstName=titleCase(member.first_name),middleInitial=String(member.middle_initial||'').trim().replace(/\./g,'').charAt(0).toLocaleUpperCase();
     const displayName=[lastName?(firstName?lastName+', '+firstName:lastName):firstName,middleInitial?middleInitial+'.':''].filter(Boolean).join(' ');
-    const year=new Date().getFullYear();
-    const paid=Number(member.butaw_year)===year?Number(member.butaw_paid_amount||0):0;
-    const active=paid>=150;
     document.querySelector('#printIdName').textContent=displayName||'BASITODA Member';
     document.querySelector('#printIdNumber').textContent=member.id_number||'ID not assigned';
     document.querySelector('#printIdArea').textContent=member.area||'Not assigned';
+    document.querySelector('#printIdBodyNumber').textContent=member.body_number||'—';
+    document.querySelector('#printIdBackBodyNumber').textContent=member.body_number||'—';
+    document.querySelector('#printIdPosition').textContent=member.member_position||'BASITODA MEMBER';
+    document.querySelector('#printIdBackPosition').textContent=member.member_position||'—';
+    document.querySelector('#printIdBackArea').textContent=member.area||'—';
+    document.querySelector('#printIdBackNumber').textContent=member.id_number||'—';
+    document.querySelector('#printIdAddress').textContent=member.address||'—';
+    document.querySelector('#printIdContact').textContent=member.contact_number||'—';
+    document.querySelector('#printIdLicense').textContent=member.license_number||'—';
     const issuedDate=member.member_date?new Date(member.member_date+'T00:00:00'):new Date();const expiryDate=new Date(issuedDate);expiryDate.setFullYear(expiryDate.getFullYear()+1);
     document.querySelector('#printIdIssued').textContent=issuedDate.toLocaleDateString();
     document.querySelector('#printIdValid').textContent=expiryDate.toLocaleDateString();
@@ -223,7 +229,7 @@
     memberRows.replaceChildren();
 
     let query = client.from('members')
-      .select('id,member_date,id_number,last_name,first_name,middle_initial,license_number,address,contact_number,area,butaw_year,butaw_paid_amount,membership_status,photo_path', { count: 'exact' })
+      .select('id,member_date,id_number,last_name,first_name,middle_initial,body_number,member_position,license_number,address,contact_number,area,butaw_year,butaw_paid_amount,membership_status,photo_path', { count: 'exact' })
       .order('butaw_year', { ascending: false, nullsFirst: false })
       .order('butaw_paid_amount', { ascending: false })
       .order('last_name', { ascending: true })
