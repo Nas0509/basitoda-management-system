@@ -67,18 +67,26 @@
     <div class="member-page-heading"><div class="eyebrow form-eyebrow">ADMIN RECORDS</div><h1>Member masterlist</h1><p>Search members, review annual butaw, and keep records up to date.</p></div>
     <section class="members-panel" aria-labelledby="membersHeading">
       <div class="members-heading">
-        <div><h2 id="membersHeading">Members</h2><p>Browse and filter member records by terminal.</p></div>
+        <div><h2 id="membersHeading">Members</h2><p>Filter by terminal or membership status. Excel includes all matching records.</p></div>
         <div class="members-heading-actions"><button class="secondary-action" id="exportMembersButton" type="button">Download Excel</button><button class="primary-action" id="newMemberButton" type="button"><span aria-hidden="true">＋</span> Add member</button></div>
       </div>
       <div class="members-toolbar">
         <label class="search-box"><span aria-hidden="true">⌕</span><input id="memberSearch" type="search" autocomplete="off" placeholder="Search by name, ID, or license" aria-label="Search members"></label>
-        <label class="terminal-filter" for="memberTerminal">
+        <label class="member-filter" for="memberTerminal">
           <span>Terminal</span>
           <select id="memberTerminal">
             <option value="">All terminals</option>
             <option value="West">West</option>
             <option value="East">East</option>
             <option value="Central">Central</option>
+          </select>
+        </label>
+        <label class="member-filter" for="memberStatus">
+          <span>Status</span>
+          <select id="memberStatus">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
           </select>
         </label>
         <button class="secondary-action" id="clearSearchButton" type="button">Clear filters</button>

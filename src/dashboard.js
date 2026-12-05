@@ -17,6 +17,7 @@
   const memberRows = document.querySelector('#memberRows');
   const memberSearch = document.querySelector('#memberSearch');
   const memberTerminal = document.querySelector('#memberTerminal');
+  const memberStatus = document.querySelector('#memberStatus');
   const memberTableScroll = document.querySelector('#tableScroll');
   const memberMessage = document.querySelector('#memberMessage');
   const emptyMembers = document.querySelector('#emptyMembers');
@@ -50,7 +51,15 @@
     return button;
   }
 
-  function renderMember(member) {
+  function currentYearButaw(member, year) {
+    return Number(member.butaw_year) === year ? Number(member.butaw_paid_amount || 0) : 0;
+  }
+
+  function membershipLabel(paid) {
+    return paid >= ACTIVE_MEMBER_THRESHOLD ? 'Active' : 'Inactive';
+  }
+
+  function renderMember(member, year) {
     const row = document.createElement('tr');
     row.append(
       textCell(member.area, 'Terminal'),
@@ -63,8 +72,7 @@
       textCell(member.contact_number, 'Contact'),
       textCell(member.member_date, 'Date')
     );
-    const currentYear = new Date().getFullYear();
-    const paidThisYear = Number(member.butaw_year) === currentYear ? Number(member.butaw_paid_amount || 0) : 0;
+    const paidThisYear = currentYearButaw(member, year);
     const paymentCell = document.createElement('td');
     paymentCell.textContent = 'PHP ' + paidThisYear + ' collected';
     paymentCell.dataset.label = 'Butaw collected this year';
@@ -72,7 +80,7 @@
     statusCell.dataset.label = 'Status';
     const badge = document.createElement('span');
     badge.className = 'membership-badge ' + (paidThisYear >= ACTIVE_MEMBER_THRESHOLD ? 'active' : 'inactive');
-    badge.textContent = paidThisYear >= ACTIVE_MEMBER_THRESHOLD ? 'Active' : 'Inactive';
+    badge.textContent = membershipLabel(paidThisYear);
     statusCell.append(badge);
     row.append(paymentCell, statusCell);
     const actions = document.createElement('td');
@@ -141,24 +149,31 @@
     const button = document.querySelector('#exportMembersButton');
     button.disabled = true; button.textContent = 'Preparing…';
     try {
-      const all = []; let offset = 0; const batchSize = 1000;
+      const filters = readMemberFilters();
+      const all = [];
+      const batchSize = 500;
+      let offset = 0;
       while (true) {
-        const result = await client.from('members').select('member_date,body_number,id_number,last_name,first_name,middle_initial,license_number,address,member_position,contact_number').order('last_name').range(offset, offset + batchSize - 1);
+        const result = await memberQuery(
+          'member_date,body_number,id_number,last_name,first_name,middle_initial,license_number,address,member_position,contact_number,area,butaw_year,butaw_paid_amount',
+          filters
+        ).range(offset, offset + batchSize - 1);
         if (result.error) throw result.error;
         all.push(...(result.data || []));
         if (!result.data || result.data.length < batchSize) break;
         offset += batchSize;
       }
-      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.'];
+      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','TERMINAL','BUTAW COLLECTED THIS YEAR','STATUS'];
       const rows = all.map(member => {
         const date = member.member_date ? new Date(member.member_date + 'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
-        return [date,member.body_number,member.id_number,member.last_name,member.first_name,member.middle_initial,member.license_number,member.address,member.member_position,member.contact_number];
+        const paid = currentYearButaw(member, filters.year);
+        return [date,member.body_number,member.id_number,member.last_name,member.first_name,member.middle_initial,member.license_number,member.address,member.member_position,member.contact_number,member.area,paid,membershipLabel(paid)];
       });
       const xmlRows = [headers, ...rows].map(row => '<Row>' + row.map(value => '<Cell><Data ss:Type="String">' + xmlEscape(value) + '</Data></Cell>').join('') + '</Row>').join('');
-      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/>' + xmlRows + '</Table></Worksheet></Workbook>';
+      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/><Column ss:Width="90"/><Column ss:Width="185"/><Column ss:Width="85"/>' + xmlRows + '</Table></Worksheet></Workbook>';
       const blob = new Blob([workbook], { type: 'application/vnd.ms-excel;charset=utf-8' });
       const url = URL.createObjectURL(blob); const link = document.createElement('a');
-      link.href = url; link.download = 'BASITODA-member-masterlist-' + new Date().getFullYear() + '.xls'; link.click(); URL.revokeObjectURL(url);
+      link.href = url; link.download = 'BASITODA-member-masterlist-' + filters.year + '.xls'; link.click(); URL.revokeObjectURL(url);
       memberMessage.textContent = 'Downloaded ' + all.length + ' member records as an Excel spreadsheet.';
     } catch (error) { memberMessage.className = 'table-message table-error'; memberMessage.textContent = 'Could not export the masterlist: ' + (error.message || 'Check your connection.'); }
     button.disabled = false; button.textContent = 'Download Excel';
@@ -224,35 +239,62 @@
     next.disabled = (page + 1) * PAGE_SIZE >= total;
   }
 
+  function readMemberFilters() {
+    return {
+      search: memberSearch.value.trim().replace(/[^a-z0-9\s-]/gi, ' ').replace(/\s+/g, ' ').trim(),
+      terminal: memberTerminal.value,
+      status: memberStatus.value,
+      year: new Date().getFullYear()
+    };
+  }
+
+  function memberQuery(columns, filters, options) {
+    let query = client.from('members')
+      .select(columns, options)
+      .order('butaw_year', { ascending: false, nullsFirst: false })
+      .order('butaw_paid_amount', { ascending: false })
+      .order('last_name', { ascending: true })
+      .order('first_name', { ascending: true })
+      .order('id', { ascending: true });
+
+    if (filters.terminal) query = query.ilike('area', filters.terminal);
+
+    const groups = [];
+    if (filters.search) {
+      const pattern = '*' + filters.search + '*';
+      groups.push(['id_number', 'last_name', 'first_name', 'license_number', 'area']
+        .map(field => field + '.ilike.' + pattern).join(','));
+    }
+    if (filters.status === 'active') {
+      query = query.eq('butaw_year', filters.year).gte('butaw_paid_amount', ACTIVE_MEMBER_THRESHOLD);
+    }
+    if (filters.status === 'inactive') {
+      groups.push([
+        'butaw_year.is.null',
+        'butaw_year.neq.' + filters.year,
+        'butaw_paid_amount.is.null',
+        'butaw_paid_amount.lt.' + ACTIVE_MEMBER_THRESHOLD
+      ].join(','));
+    }
+    if (groups.length === 1) query = query.or(groups[0]);
+    if (groups.length > 1) query = query.or('and(' + groups.map(group => 'or(' + group + ')').join(',') + ')');
+    return query;
+  }
+
   async function loadMembers() {
     if (memberTableScroll) memberTableScroll.scrollLeft = 0;
     const request = ++membersRequest;
-    const terminal = memberTerminal.value;
-    const clean = memberSearch.value.trim().replace(/[^a-z0-9\s-]/gi, ' ').replace(/\s+/g, ' ').trim();
+    const filters = readMemberFilters();
     memberMessage.className = 'table-message';
     memberMessage.textContent = 'Loading member records…';
     emptyMembers.classList.add('hidden');
     memberRows.replaceChildren();
 
-    let query = client.from('members')
-      .select('id,member_date,id_number,last_name,first_name,middle_initial,body_number,member_position,license_number,address,contact_number,area,butaw_year,butaw_paid_amount,membership_status,photo_path', { count: 'exact' })
-      .order('butaw_year', { ascending: false, nullsFirst: false })
-      .order('butaw_paid_amount', { ascending: false })
-      .order('last_name', { ascending: true })
-      .order('first_name', { ascending: true })
-      .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
-
-    if (terminal) query = query.ilike('area', terminal);
-    if (clean) {
-      const pattern = '*' + clean + '*';
-      query = query.or([
-        'id_number.ilike.' + pattern,
-        'last_name.ilike.' + pattern,
-        'first_name.ilike.' + pattern,
-        'license_number.ilike.' + pattern,
-        'area.ilike.' + pattern
-      ].join(','));
-    }
+    const query = memberQuery(
+      'id,member_date,id_number,last_name,first_name,middle_initial,body_number,member_position,license_number,address,contact_number,area,butaw_year,butaw_paid_amount,photo_path',
+      filters,
+      { count: 'exact' }
+    ).range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
 
     const result = await query;
     if (request !== membersRequest) return;
@@ -265,9 +307,9 @@
     }
 
     total = result.count || 0;
-    (result.data || []).forEach(member => memberRows.append(renderMember(member)));
+    (result.data || []).forEach(member => memberRows.append(renderMember(member, filters.year)));
     if (!total) {
-      emptyMembers.textContent = clean || terminal ? 'No members match these filters.' : 'No member records yet. Add a member to begin.';
+      emptyMembers.textContent = filters.search || filters.terminal || filters.status ? 'No members match these filters.' : 'No member records yet. Add a member to begin.';
       emptyMembers.classList.remove('hidden');
     }
     memberMessage.textContent = '';
@@ -473,9 +515,11 @@
   document.querySelector('#clearSearchButton').addEventListener('click', () => {
     memberSearch.value = '';
     memberTerminal.value = '';
+    memberStatus.value = '';
     applyMemberFilters();
   });
   memberTerminal.addEventListener('change', applyMemberFilters);
+  memberStatus.addEventListener('change', applyMemberFilters);
   memberSearch.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(applyMemberFilters, 250);
