@@ -6,8 +6,40 @@
   function setProfilePhoto(url){const preview=$('#memberPhotoPreview'),idPhoto=$('#memberIdPhoto'),empty=$('#memberPhotoEmpty'),placeholder=$('#memberIdPhotoLabel');if(!url){preview.hidden=true;idPhoto.hidden=true;empty.hidden=false;placeholder.classList.remove('hidden');return;}preview.onload=()=>{preview.hidden=false;empty.hidden=true;};preview.onerror=()=>{preview.hidden=true;empty.hidden=false;};idPhoto.onload=()=>{idPhoto.hidden=false;placeholder.classList.add('hidden');};idPhoto.onerror=()=>{idPhoto.hidden=true;placeholder.classList.remove('hidden');};preview.hidden=false;idPhoto.hidden=false;preview.src=url;idPhoto.src=url;}
   const memberViews=['overview','account','id','butaw','requests'];
   function setMemberView(view,updateHash=true){if(!memberViews.includes(view))view='overview';document.querySelectorAll('[data-member-panel]').forEach(panel=>{const active=panel.dataset.memberPanel===view;panel.hidden=!active;panel.classList.toggle('hidden',!active);panel.classList.toggle('active',active);});document.querySelectorAll('.member-sidebar-nav [data-member-view]').forEach(button=>{if(button.dataset.memberView===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});if(updateHash&&location.hash!=='#'+view)history.replaceState(null,'','#'+view);}
-  function initNavigation(){document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventListener('click',()=>setMemberView(button.dataset.memberView)));window.addEventListener('hashchange',()=>setMemberView(location.hash.slice(1)||'overview',false));setMemberView(location.hash.slice(1)||'overview',false);}
-  function initMobileMenu(){const sidebar=$('.member-sidebar'),panel=$('#memberSidebarContent'),toggle=$('#memberMobileMenuToggle'),media=window.matchMedia('(max-width: 600px)');function setOpen(open){panel.hidden=media.matches&&!open;toggle.setAttribute('aria-expanded',String(media.matches&&open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');if(!open){const profileToggle=$('#memberProfileToggle'),profilePopover=$('#memberProfilePopover');profileToggle.setAttribute('aria-expanded','false');profilePopover.hidden=true;}}setOpen(false);toggle.addEventListener('click',()=>setOpen(panel.hidden));document.querySelectorAll('.member-sidebar-nav [data-member-view]').forEach(button=>button.addEventListener('click',()=>setOpen(false)));document.addEventListener('click',event=>{if(media.matches&&!sidebar.contains(event.target))setOpen(false);});document.addEventListener('keydown',event=>{if(media.matches&&event.key==='Escape'&&!panel.hidden){setOpen(false);toggle.focus();}});media.addEventListener('change',event=>setOpen(!event.matches));}
+  function initNavigation(){document.querySelectorAll('[data-member-view]').forEach(button=>button.addEventListener('click',()=>{setMemberView(button.dataset.memberView);if(window.matchMedia('(max-width: 600px)').matches)window.scrollTo(0,0);}));window.addEventListener('hashchange',()=>setMemberView(location.hash.slice(1)||'overview',false));setMemberView(location.hash.slice(1)||'overview',false);}
+  function initMobileMenu() {
+    const sidebar = $('.member-sidebar');
+    const panel = $('#memberSidebarContent');
+    const toggle = $('#memberMobileMenuToggle');
+    const profileToggle = $('#memberProfileToggle');
+    const profilePopover = $('#memberProfilePopover');
+    const media = window.matchMedia('(max-width: 600px)');
+
+    function setOpen(open) {
+      panel.hidden = media.matches && !open;
+      toggle.setAttribute('aria-expanded', String(media.matches && open));
+      toggle.setAttribute('aria-label', media.matches && open ? 'Close navigation menu' : 'Open navigation menu');
+      if (!open) {
+        profileToggle.setAttribute('aria-expanded', 'false');
+        profilePopover.hidden = true;
+      }
+    }
+
+    setOpen(false);
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    sidebar.querySelectorAll('[data-member-view]').forEach(button => {
+      button.addEventListener('click', () => { if (media.matches) setOpen(false); });
+    });
+    document.addEventListener('click', event => {
+      if (media.matches && !sidebar.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (!media.matches || event.key !== 'Escape' || panel.hidden || !profilePopover.hidden) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    media.addEventListener('change', () => setOpen(false));
+  }
   function initProfileMenu(){const menu=$('#memberProfileMenu'),toggle=$('#memberProfileToggle'),popover=$('#memberProfilePopover');function setOpen(open){toggle.setAttribute('aria-expanded',String(open));popover.hidden=!open;}toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));document.addEventListener('click',event=>{if(!menu.contains(event.target))setOpen(false);});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){setOpen(false);toggle.focus();}});$('#memberLogout').addEventListener('click',async()=>{const confirmed=await window.confirmRoleAction({title:'Sign out?',message:'Are you sure you want to sign out of your BASITODA account?',confirmLabel:'Sign out',danger:true});if(!confirmed)return;await client.auth.signOut();location.replace('./index.html');});}
   async function renderMember(){
     $('#memberWelcome').textContent='Welcome, '+(member.first_name||'Member');$('#memberRecordMessage').textContent='Your profile is linked to your BASITODA member record.';
