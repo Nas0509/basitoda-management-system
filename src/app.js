@@ -13,6 +13,29 @@
   document.querySelector('#year').textContent = new Date().getFullYear();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 
+  const installButton = document.querySelector('#installBASITODA');
+  let installPrompt;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+  });
+  installButton.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = null;
+    installButton.hidden = true;
+    try {
+      await prompt.prompt();
+    } catch {
+      message.textContent = 'Use your browser menu to install BASITODA.';
+    }
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+
   function makeClient() {
     if (!window.supabase || !config.supabaseUrl || config.supabaseUrl.includes('YOUR_PROJECT_REF') || !config.supabaseAnonKey || config.supabaseAnonKey.includes('YOUR_SUPABASE_')) throw new Error('Supabase is not connected. Check src/supabase-config.js.');
     return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
