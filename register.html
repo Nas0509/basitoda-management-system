@@ -20,7 +20,7 @@
     <section class="registration-intro">
       <div class="eyebrow form-eyebrow">NEW MEMBERSHIP</div>
       <h1>Drivers &amp; Operators<br>Information Sheet</h1>
-      <p>Complete the application in four short sections. BASITODA Admin will review your information and assign your account access.</p>
+      <p>Complete the sections for your applicant category. A Member ID is assigned automatically when an Admin approves you as a Member.</p>
     </section>
     <section class="registration-card" aria-labelledby="applicationTitle">
       <div class="application-heading"><div><h2 id="applicationTitle">Membership application</h2><p>Fields marked <b>*</b> are required.</p></div><span class="secure-chip">Private application</span></div>
@@ -28,9 +28,10 @@
         <button class="step-indicator current" type="button" data-go-step="0" aria-current="step"><span>1</span><b>Personal</b></button>
         <i></i><button class="step-indicator" type="button" data-go-step="1"><span>2</span><b>Address</b></button>
         <i></i><button class="step-indicator" type="button" data-go-step="2"><span>3</span><b>Operator</b></button>
-        <i></i><button class="step-indicator" type="button" data-go-step="3"><span>4</span><b>License &amp; account</b></button>
+        <i></i><button class="step-indicator" type="button" data-go-step="3"><span>4</span><b>Driver</b></button>
+        <i></i><button class="step-indicator" type="button" data-go-step="4"><span>5</span><b>Account</b></button>
       </nav>
-      <p class="step-count" id="stepCount" aria-live="polite">Step 1 of 4 · Personal information</p>
+      <p class="step-count" id="stepCount" aria-live="polite">Step 1 of 3 · Personal information</p>
       <form id="registrationForm" novalidate>
         <fieldset class="application-step" data-step-panel="0">
           <legend>Applicant and personal information</legend>
@@ -38,7 +39,6 @@
             <label>Last name <b>*</b><input name="last_name" type="text" maxlength="120" autocomplete="family-name" required></label>
             <label>First name <b>*</b><input name="first_name" type="text" maxlength="120" autocomplete="given-name" required></label>
             <label>Middle name<input name="middle_name" type="text" maxlength="120" autocomplete="additional-name"></label>
-            <label>Member ID <span>(if available)</span><input name="member_id" type="text" inputmode="numeric" maxlength="32" placeholder="Leading zeros are kept"></label>
             <label>Applicant category <b>*</b><select name="applicant_type" required><option value="">Choose one</option><option value="operator">Operator</option><option value="driver">Driver</option><option value="both">Operator and Driver</option><option value="task_force">Officer</option></select><small class="field-hint">Portal access is assigned by Admin after review.</small></label>
             <label>Assigned terminal <b>*</b><select name="area" required><option value="">Choose a terminal</option><option value="West">West</option><option value="Central">Central</option><option value="East">East</option></select><small class="field-hint">Choose the terminal where you will be based.</small></label>
             <label>Age<input name="age" type="number" min="1" max="120" inputmode="numeric"></label>
@@ -68,9 +68,8 @@
           </div>
         </fieldset>
 
-        <fieldset class="application-step hidden" data-step-panel="2">
+        <fieldset class="application-step hidden" data-step-panel="2" data-applicant-types="operator both" disabled>
           <legend>Operator and vehicle information</legend>
-          <p class="step-help">If you are applying as a driver only, you may leave these fields blank.</p>
           <div class="application-grid">
             <label>Sidecar number<input name="sidecar_number" type="text" maxlength="80"></label>
             <label>Type of motorcycle<input name="motorcycle_type" type="text" maxlength="120"></label>
@@ -84,15 +83,20 @@
           </div>
         </fieldset>
 
-        <fieldset class="application-step hidden" data-step-panel="3">
-          <legend>Driver license and account information</legend>
-          <p class="step-help">If you are applying as an operator only, you may leave the license fields blank.</p>
+        <fieldset class="application-step hidden" data-step-panel="3" data-applicant-types="driver both" disabled>
+          <legend>Driver license information</legend>
           <div class="application-grid">
             <label>Type of driver's license<input name="license_type" type="text" maxlength="100"></label>
             <label>License number<input name="license_number" type="text" maxlength="100"></label>
             <label>Restriction code<input name="restriction_code" type="text" maxlength="60"></label>
             <label>Date issued/renewed<input name="license_issued_renewed" type="date"></label>
             <label>Expiration date<input name="license_expiration_date" type="date"></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="application-step hidden" data-step-panel="4">
+          <legend>Account information</legend>
+          <div class="application-grid">
             <label>Email address <b>*</b><input name="email" type="email" autocomplete="email" required></label>
             <label>Password <b>*</b><input name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="passwordHelp"></label>
             <p class="input-help" id="passwordHelp">Use at least 8 characters. Keep your password private.</p>
