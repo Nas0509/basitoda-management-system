@@ -495,8 +495,7 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
     height: 130mm;
     margin: 0;
     padding: 5mm;
-    border: 0;
-    border-top: 1.2mm solid #163452;
+    border: 0.3mm solid #000;
     border-radius: 0;
     box-shadow: none;
     break-inside: avoid;
