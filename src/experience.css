@@ -417,3 +417,37 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   #memberIdDialog .id-back-note{margin:auto 0 3mm!important;padding:3mm!important;font-size:7pt!important;line-height:1.35!important}
   #memberIdDialog .id-face-back .id-footer{margin-top:auto!important;padding:2mm 0!important}
 }
+
+/* Keep every field visible inside the portrait preview cards. */
+#memberIdDialog .id-face,.member-digital-id-sheet .id-face{padding:10px;overflow:hidden}
+#memberIdDialog .id-brand,.member-digital-id-sheet .id-brand{flex:0 0 auto;gap:7px;padding-bottom:6px}
+#memberIdDialog .id-brand img,.member-digital-id-sheet .id-brand img{width:28px;height:28px;flex:none}
+#memberIdDialog .id-brand strong,.member-digital-id-sheet .id-brand strong{font-size:clamp(10px,3.2vw,13px);line-height:1.15}
+#memberIdDialog .id-front-identity,.member-digital-id-sheet .id-front-identity{flex:0 0 auto;gap:8px;padding:8px 1px 3px}
+#memberIdDialog .id-photo,.member-digital-id-sheet .id-photo{width:30%;height:78px;min-height:0;flex:none}
+#memberIdDialog .id-front-numbers,.member-digital-id-sheet .id-front-numbers{gap:5px}
+#memberIdDialog .id-front-name,.member-digital-id-sheet .id-front-name{flex:0 0 auto;padding:4px 5px}
+#memberIdDialog .id-front-name>span,.member-digital-id-sheet .id-front-name>span{font-size:8px;line-height:1.2}
+#memberIdDialog .id-front-name>strong,.member-digital-id-sheet .id-front-name>strong{margin:3px 0 2px;font-size:clamp(13px,4vw,19px);line-height:1.1}
+#memberIdDialog .id-front-name>b,.member-digital-id-sheet .id-front-name>b{font-size:8px}
+#memberIdDialog .id-front-name p,.member-digital-id-sheet .id-front-name p{margin:4px auto 0;font-size:9px;line-height:1.25}
+#memberIdDialog .id-front-meta,.member-digital-id-sheet .id-front-meta{flex:0 0 auto;gap:4px 8px;margin-top:auto;padding:6px 1px}
+#memberIdDialog .id-front-meta span,.member-digital-id-sheet .id-front-meta span,#memberIdDialog .id-back-fields span,.member-digital-id-sheet .id-back-fields span{font-size:6.5px;line-height:1.15}
+#memberIdDialog .id-front-meta b,.member-digital-id-sheet .id-front-meta b{margin-top:2px;font-size:9px;line-height:1.15}
+#memberIdDialog .id-front-qr,.member-digital-id-sheet .id-front-qr{flex:0 0 auto;gap:2px;padding:3px 0}
+#memberIdDialog .id-front-qr>div,.member-digital-id-sheet .id-front-qr>div{padding:2px}
+#memberIdDialog .id-front-qr canvas,#memberIdDialog .id-front-qr img,.member-digital-id-sheet .id-front-qr canvas,.member-digital-id-sheet .id-front-qr img{width:48px!important;height:48px!important}
+#memberIdDialog .id-front-qr>span,.member-digital-id-sheet .id-front-qr>span{font-size:6px;line-height:1.15}
+#memberIdDialog .id-footer,.member-digital-id-sheet .id-footer{flex:0 0 auto;gap:5px;margin-top:3px;padding:6px 3px;font-size:6px;line-height:1.2}
+#memberIdDialog .id-back-fields,.member-digital-id-sheet .id-back-fields{flex:0 0 auto;gap:9px 12px;margin-top:8px;padding:8px 3px 3px}
+#memberIdDialog .id-back-fields>div,.member-digital-id-sheet .id-back-fields>div{padding-bottom:4px}
+#memberIdDialog .id-back-fields .wide,.member-digital-id-sheet .id-back-fields .wide{min-height:0}
+#memberIdDialog .id-back-fields b,.member-digital-id-sheet .id-back-fields b{margin-top:2px;font-size:9px;line-height:1.2}
+#memberIdDialog .id-back-note,.member-digital-id-sheet .id-back-note{flex:0 0 auto;margin:10px 3px 6px;padding:8px 10px;font-size:8px;line-height:1.3}
+#memberIdDialog .id-face-back .id-footer,.member-digital-id-sheet .id-face-back .id-footer{margin-top:auto}
+@media print{
+  #memberIdDialog .id-face{padding:4mm!important}
+  #memberIdDialog .id-brand img{width:12mm!important;height:12mm!important}
+  #memberIdDialog .id-photo{width:25mm!important;height:32mm!important}
+  #memberIdDialog .id-front-qr canvas,#memberIdDialog .id-front-qr img{width:19mm!important;height:19mm!important}
+}
