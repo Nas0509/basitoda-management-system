@@ -505,3 +505,62 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
     break-before: page;
   }
 }
+
+/* Member masterlist filters */
+.members-panel .members-heading {
+  flex-wrap: wrap;
+}
+.members-panel .members-heading-actions {
+  width: auto;
+}
+.members-panel .members-heading-actions > button {
+  width: auto;
+  flex: none;
+}
+.members-panel .members-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(175px, auto) auto;
+  align-items: stretch;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+.members-panel .search-box {
+  width: 100%;
+  min-width: 0;
+}
+.members-panel .search-box input {
+  min-width: 0;
+}
+.members-panel .terminal-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 12px 8px;
+  border: 1px solid #dce2eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #47566a;
+  font-size: 12px;
+  font-weight: 700;
+}
+.members-panel .terminal-filter select {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  color: #17202c;
+  font: inherit;
+}
+.members-panel .table-message:empty {
+  display: none;
+}
+@media (max-width: 620px) {
+  .members-panel .members-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .members-panel .search-box {
+    grid-column: 1 / -1;
+  }
+}

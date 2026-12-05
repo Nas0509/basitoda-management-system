@@ -6,6 +6,7 @@
   let page = 0;
   let total = 0;
   let searchTimer;
+  let membersRequest = 0;
   let editingMember = null;
   let paymentMember = null;
 
@@ -14,6 +15,8 @@
   const loadingMessage = document.querySelector('#loadingMessage');
   const adminApp = document.querySelector('#adminApp');
   const memberRows = document.querySelector('#memberRows');
+  const memberSearch = document.querySelector('#memberSearch');
+  const memberTerminal = document.querySelector('#memberTerminal');
   const memberTableScroll = document.querySelector('#tableScroll');
   const memberMessage = document.querySelector('#memberMessage');
   const emptyMembers = document.querySelector('#emptyMembers');
@@ -50,7 +53,7 @@
   function renderMember(member) {
     const row = document.createElement('tr');
     row.append(
-      textCell(member.member_date, 'Date'),
+      textCell(member.area, 'Terminal'),
       textCell(member.id_number, 'ID number'),
       textCell(member.last_name, 'Last name'),
       textCell(member.first_name, 'First name'),
@@ -58,7 +61,7 @@
       textCell(member.license_number, 'License'),
       textCell(member.address, 'Address'),
       textCell(member.contact_number, 'Contact'),
-      textCell(member.area, 'Terminal')
+      textCell(member.member_date, 'Date')
     );
     const currentYear = new Date().getFullYear();
     const paidThisYear = Number(member.butaw_year) === currentYear ? Number(member.butaw_paid_amount || 0) : 0;
@@ -223,7 +226,9 @@
 
   async function loadMembers() {
     if (memberTableScroll) memberTableScroll.scrollLeft = 0;
-    const clean = document.querySelector('#memberSearch').value.trim().replace(/[^a-z0-9\s-]/gi, ' ').replace(/\s+/g, ' ').trim();
+    const request = ++membersRequest;
+    const terminal = memberTerminal.value;
+    const clean = memberSearch.value.trim().replace(/[^a-z0-9\s-]/gi, ' ').replace(/\s+/g, ' ').trim();
     memberMessage.className = 'table-message';
     memberMessage.textContent = 'Loading member records…';
     emptyMembers.classList.add('hidden');
@@ -237,6 +242,7 @@
       .order('first_name', { ascending: true })
       .range(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE - 1);
 
+    if (terminal) query = query.ilike('area', terminal);
     if (clean) {
       const pattern = '*' + clean + '*';
       query = query.or([
@@ -249,6 +255,7 @@
     }
 
     const result = await query;
+    if (request !== membersRequest) return;
     if (result.error) {
       memberMessage.className = 'table-message table-error';
       memberMessage.textContent = 'Could not load members: ' + result.error.message;
@@ -260,12 +267,10 @@
     total = result.count || 0;
     (result.data || []).forEach(member => memberRows.append(renderMember(member)));
     if (!total) {
-      emptyMembers.textContent = clean ? 'No members match this search.' : 'No member records yet. Add a member to begin.';
+      emptyMembers.textContent = clean || terminal ? 'No members match these filters.' : 'No member records yet. Add a member to begin.';
       emptyMembers.classList.remove('hidden');
-      memberMessage.textContent = '';
-    } else {
-      memberMessage.textContent = 'Member records are loaded from the BASITODA database.';
     }
+    memberMessage.textContent = '';
     updatePager();
   }
 
@@ -459,7 +464,21 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) closeEditor(); });
   document.querySelector('#previousPage').addEventListener('click', () => { if (page > 0) { page -= 1; loadMembers(); } });
   document.querySelector('#nextPage').addEventListener('click', () => { if ((page + 1) * PAGE_SIZE < total) { page += 1; loadMembers(); } });
-  document.querySelector('#clearSearchButton').addEventListener('click', () => { document.querySelector('#memberSearch').value = ''; page = 0; loadMembers(); });
-  document.querySelector('#memberSearch').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { page = 0; loadMembers(); }, 250); });
+  function applyMemberFilters() {
+    clearTimeout(searchTimer);
+    page = 0;
+    loadMembers();
+  }
+
+  document.querySelector('#clearSearchButton').addEventListener('click', () => {
+    memberSearch.value = '';
+    memberTerminal.value = '';
+    applyMemberFilters();
+  });
+  memberTerminal.addEventListener('change', applyMemberFilters);
+  memberSearch.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyMemberFilters, 250);
+  });
   init().catch(error => showLoadError(error.message || 'Unexpected error while loading your account.'));
 })();
