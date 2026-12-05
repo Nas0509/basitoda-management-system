@@ -35,7 +35,8 @@ body.registration-mode .field-full{grid-column:1/-1}
 }
 .account-switch a{color:var(--red);font:700 12px 'DM Sans',sans-serif;text-decoration:none}.account-switch a:hover{text-decoration:underline}
 
-#installBASITODA[hidden] { display: none; }
+#installBASITODA[hidden], #installBASITODALive[hidden] { display: none; }
+#installBASITODALive { width: fit-content; text-decoration: none; }
 .install-help {
   box-sizing: border-box;
   width: min(30rem, calc(100% - 24px));

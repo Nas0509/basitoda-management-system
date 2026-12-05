@@ -17,7 +17,10 @@
   const installHelp = document.querySelector('#installHelp');
   let installPrompt;
   let installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  installButton.hidden = installed;
+  const openedFromFile = window.location.protocol === 'file:';
+  const liveInstallLink = document.querySelector('#installBASITODALive');
+  installButton.hidden = installed || openedFromFile;
+  liveInstallLink.hidden = !openedFromFile;
 
   function showInstallHelp() {
     if (!installHelp.open) installHelp.showModal();
