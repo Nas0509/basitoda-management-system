@@ -418,8 +418,19 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
 :is(#memberIdDialog, .member-digital-id-sheet) .id-back-fields .wide {
   min-height: 0;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-back-note {
+:is(#memberIdDialog, .member-digital-id-sheet) .id-president-signature {
+  align-self: center;
+  width: 66%;
   margin: auto 0 3cqw;
+  padding-top: 1.5cqw;
+  border-top: 1px solid #526478;
+  color: #163452;
+  font-size: 3.1cqw;
+  font-weight: 700;
+  text-align: center;
+}
+:is(#memberIdDialog, .member-digital-id-sheet) .id-back-note {
+  margin: 0 0 3cqw;
   padding: 2.5cqw;
   font-size: 3.1cqw;
   line-height: 1.25;
