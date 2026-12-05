@@ -60,7 +60,7 @@ Deno.serve(async (request) => {
     if (!apiKey || !from) throw new Error("Email service is not configured. Add RESEND_API_KEY and EMAIL_FROM to Supabase Function secrets.");
 
     const isApproved = decisionRow.decision === "approved";
-    const roleNames: Record<string, string> = { member: "Member", task_force: "Task Force", admin: "Admin" };
+    const roleNames: Record<string, string> = { member: "Member", task_force: "Officer", admin: "Admin" };
     const roleName = roleNames[decisionRow.assigned_role] || "BASITODA";
     const name = String(decisionRow.full_name || "BASITODA applicant");
     const appBaseUrl = Deno.env.get("APP_BASE_URL") || "";

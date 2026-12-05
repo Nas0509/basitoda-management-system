@@ -7,7 +7,7 @@
   const ready = window.supabase && config.supabaseUrl && !config.supabaseUrl.includes('YOUR_PROJECT_REF') && config.supabaseAnonKey && !config.supabaseAnonKey.includes('YOUR_SUPABASE_');
   if (!ready) { message.textContent = 'Connect Supabase before viewing Admin requests.'; return; }
   const client = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
-  const roleNames = { admin: 'Admin', task_force: 'Task Force', member: 'Member' };
+  const roleNames = { admin: 'Admin', task_force: 'Officer', member: 'Member' };
 
   async function loadRequests() {
     message.textContent = 'Loading requests…';
@@ -62,7 +62,7 @@
     main.append(identity,badge);
     const meta = document.createElement('p'); meta.className = 'request-meta';
     const applicantType = request.application_data?.applicant_type;
-    const applicantLabel = applicantType === 'task_force' ? 'Task Force applicant' : applicantType ? `${applicantType === 'both' ? 'Operator and Driver' : applicantType[0].toUpperCase() + applicantType.slice(1)} applicant` : 'Applicant category not specified';
+    const applicantLabel = applicantType === 'task_force' ? 'Officer applicant' : applicantType ? `${applicantType === 'both' ? 'Operator and Driver' : applicantType[0].toUpperCase() + applicantType.slice(1)} applicant` : 'Applicant category not specified';
     meta.textContent = `${applicantLabel} · Member ID: ${request.requested_member_id || 'Not provided'} · Submitted ${new Date(request.created_at).toLocaleString()}`;
     const actions = document.createElement('div'); actions.className = 'request-actions';
     const select = document.createElement('select'); select.setAttribute('aria-label','Account role after approval');
