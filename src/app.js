@@ -14,26 +14,45 @@
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 
   const installButton = document.querySelector('#installBASITODA');
+  const installHelp = document.querySelector('#installHelp');
   let installPrompt;
+  let installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  installButton.hidden = installed;
+
+  function showInstallHelp() {
+    if (!installHelp.open) installHelp.showModal();
+  }
+
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
-    installPrompt = event;
-    installButton.hidden = false;
-  });
-  installButton.addEventListener('click', async () => {
-    if (!installPrompt) return;
-    const prompt = installPrompt;
-    installPrompt = null;
-    installButton.hidden = true;
-    try {
-      await prompt.prompt();
-    } catch {
-      message.textContent = 'Use your browser menu to install BASITODA.';
+    if (!installed) {
+      installPrompt = event;
+      installButton.textContent = 'Install BASITODA';
     }
   });
+
+  installButton.addEventListener('click', async () => {
+    if (!installPrompt) {
+      showInstallHelp();
+      return;
+    }
+
+    installButton.textContent = 'Installation help';
+    const prompt = installPrompt;
+    installPrompt = null;
+    try {
+      const result = (await prompt.prompt()) || (await prompt.userChoice);
+      if (!installed && result?.outcome !== 'accepted') showInstallHelp();
+    } catch {
+      if (!installed) showInstallHelp();
+    }
+  });
+
   window.addEventListener('appinstalled', () => {
+    installed = true;
     installPrompt = null;
     installButton.hidden = true;
+    if (installHelp.open) installHelp.close();
   });
 
   function makeClient() {

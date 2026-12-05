@@ -35,16 +35,27 @@
           <p class="message" id="message" role="status" aria-live="polite"></p>
         </form>
         <button class="forgot-password" id="forgotPassword" type="button">Forgot password?</button>
-        <button class="forgot-password" id="installBASITODA" type="button" hidden>Install BASITODA</button>
+        <button class="forgot-password" id="installBASITODA" type="button" aria-controls="installHelp">Install BASITODA</button>
         <p class="account-switch">Don't have an account? <a href="./register.html">Register</a></p>
         <div class="secure-note"><span aria-hidden="true">✦</span><p>Your account role is assigned by an Admin after review. Applicants cannot grant themselves Admin or Officer access.</p></div>
       </div>
       <footer><span>© <span id="year"></span> BASITODA</span><span>Authorized accounts only</span></footer>
     </section>
   </main>
+  <dialog class="install-help" id="installHelp" aria-labelledby="installHelpTitle">
+    <h2 id="installHelpTitle">Install BASITODA from your browser</h2>
+    <p>Open this site in your regular browser window and follow the steps for your device.</p>
+    <ul>
+      <li><strong>Chrome on a computer</strong> — Open ⋮ → Cast, save, and share → Install page as app.</li>
+      <li><strong>Edge on a computer</strong> — Open ⋯ → More tools → Apps → Install this site as an app.</li>
+      <li><strong>Chrome on Android</strong> — Open ⋮ → Install and create shortcut or Add to Home screen → Install.</li>
+      <li><strong>Safari on iPhone</strong> — Tap Share → Add to Home Screen → Add.</li>
+    </ul>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./src/supabase-config.js?v=20261201-1"></script>
   <script src="./src/membership-rules.js?v=20261205-2"></script>
-  <script src="./src/app.js?v=20261205-3"></script>
+  <script src="./src/app.js?v=20261205-4"></script>
 </body>
 </html>

@@ -34,3 +34,33 @@ body.registration-mode .field-full{grid-column:1/-1}
   body.registration-mode .registration-group summary{font-size:11px}
 }
 .account-switch a{color:var(--red);font:700 12px 'DM Sans',sans-serif;text-decoration:none}.account-switch a:hover{text-decoration:underline}
+
+#installBASITODA[hidden] { display: none; }
+.install-help {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 22px;
+  border: 1px solid #dce2eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #17243a;
+  font: 14px/1.5 'DM Sans', sans-serif;
+}
+.install-help::backdrop { background: #17243ab3; }
+.install-help h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.25; }
+.install-help p { margin: 0; }
+.install-help ul { padding-inline-start: 20px; }
+.install-help li + li { margin-top: 8px; }
+.install-help form { text-align: right; }
+.install-help button {
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #d91f2b;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
