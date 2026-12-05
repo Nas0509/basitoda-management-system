@@ -48,22 +48,21 @@
         <section class="member-portal-panel member-photo-panel"><form id="memberPhotoForm" class="member-photo-form"><div><div class="eyebrow form-eyebrow">PROFILE PHOTO</div><h2>Your member picture</h2><p>Upload a clear portrait with a plain white background. JPG, PNG, or WEBP, up to 5 MB.</p></div><div class="member-photo-actions"><div class="member-photo-frame"><img id="memberPhotoPreview" class="member-photo-preview" alt="Your member portrait" hidden><div class="member-photo-empty" id="memberPhotoEmpty"><span>+</span><strong>Portrait photo</strong><small>Plain white background</small></div></div><input id="memberPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"><button class="secondary-action" id="uploadMemberPhoto" type="submit">Upload picture</button><p id="memberPhotoMessage" class="member-record-message" role="status" aria-live="polite"></p></div></form></section>
       </section>
       <section class="member-view hidden" data-member-panel="id" aria-labelledby="memberIdHeading">
-        <div class="member-page-heading"><div class="eyebrow form-eyebrow">MEMBERSHIP CARD</div><h1 id="memberIdHeading">Your BASITODA ID</h1><p>Preview the front and back. Admin prints each side at 9 × 30 cm, double-sided; Officer scans the QR code.</p></div>
+        <div class="member-page-heading"><div class="eyebrow form-eyebrow">MEMBERSHIP CARD</div><h1 id="memberIdHeading">Your BASITODA ID</h1><p>Preview the front and back. Admin prints each side at 9 × 13 cm, double-sided; Officer scans the QR code.</p></div>
         <section class="member-portal-panel member-id-panel">
           <article class="member-id-card member-id-sheet member-digital-id member-digital-id-sheet">
             <section class="id-face id-face-front" aria-label="Front of member ID">
               <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></header>
               <div class="id-front-identity"><div class="id-photo"><img id="memberIdPhoto" alt="Member portrait" hidden><span id="memberIdPhotoLabel">MEMBER PHOTO</span></div><div class="id-front-numbers"><div><span>ID NO.</span><b id="memberIdNumber">Not assigned</b></div><div><span>BODY NO.</span><b id="memberIdBodyNumber">—</b></div></div></div>
-              <div class="id-front-name"><span>THIS IS TO CERTIFY THAT</span><strong id="memberIdName">Member name</strong><b id="memberIdPosition">BASITODA MEMBER</b><p>is a bona fide member of the Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association (BASITODA), Inc.</p></div>
-              <div class="id-front-meta"><div><span>TERMINAL</span><b id="memberIdArea">—</b></div><div><span>DATE ISSUED</span><b id="memberIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="memberIdValid">—</b></div></div>
-              <div class="id-front-qr"><div id="memberIdQr"></div><span>SCAN TO VERIFY MEMBERSHIP</span></div>
-              <footer class="id-footer"><span>BASITODA MEMBERSHIP CARD</span><span>VALID FOR ONE YEAR</span></footer>
+              <div class="id-front-name"><strong id="memberIdName">Member name</strong><b id="memberIdPosition">BASITODA MEMBER</b><p>Certified member of the Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association.</p></div>
+              <div class="id-front-details"><div class="id-front-meta"><div><span>TERMINAL</span><b id="memberIdArea">—</b></div><div><span>DATE ISSUED</span><b id="memberIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="memberIdValid">—</b></div></div><div class="id-front-qr"><div id="memberIdQr"></div><span>SCAN TO VERIFY MEMBERSHIP</span></div></div>
+              <footer class="id-footer"><span>BASITODA MEMBERSHIP CARD</span></footer>
             </section>
             <section class="id-face id-face-back" aria-label="Back of member ID">
               <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER INFORMATION</span></div></header>
               <div class="id-back-fields"><div class="wide"><span>ADDRESS</span><b id="memberIdAddress">—</b></div><div><span>CONTACT NUMBER</span><b id="memberIdContact">—</b></div><div><span>DRIVER LICENSE NO.</span><b id="memberIdLicense">—</b></div><div><span>POSITION</span><b id="memberIdBackPosition">—</b></div><div><span>ASSIGNED TERMINAL</span><b id="memberIdBackArea">—</b></div><div><span>MEMBER ID</span><b id="memberIdBackNumber">—</b></div><div><span>BODY NUMBER</span><b id="memberIdBackBodyNumber">—</b></div></div>
-              <p class="id-back-note">This identification card belongs to the member named on the front. For membership verification, scan the QR code on the front of this card.</p>
-              <footer class="id-footer"><span>BASITODA MEMBER INFORMATION</span><span>PLEASE RETURN IF FOUND</span></footer>
+              <p class="id-back-note">Verify this ID by scanning the QR code on the front.</p>
+              <footer class="id-footer"><span>PLEASE RETURN IF FOUND</span></footer>
             </section>
           </article>
           <p class="member-id-note">If your photo or member number is missing, contact the BASITODA Admin.</p>
