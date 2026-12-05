@@ -298,6 +298,8 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: auto;
+  align-self: start;
   min-height: 0;
   aspect-ratio: 9 / 13;
   padding: 5%;
