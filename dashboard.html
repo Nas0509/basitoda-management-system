@@ -114,7 +114,7 @@
     <form id="memberForm" novalidate>
       <div class="dialog-heading"><div><div class="eyebrow form-eyebrow">MEMBER RECORD</div><h2 id="memberDialogTitle">Add member</h2></div><button class="dialog-close" id="closeDialogButton" type="button" aria-label="Close">×</button></div>
       <div class="member-fields">
-        <label>Date<input name="member_date" type="date"></label>
+        <label>ID issue date<input name="member_date" type="date"><small class="field-hint">After renewal, enter the new ID issue date to restore Member portal access.</small></label>
         <label>ID number<input name="id_number" type="text" inputmode="numeric" maxlength="32" pattern="[0-9]{1,32}" placeholder="Assign later; keep leading zeros"></label>
         <label>Body number<input name="body_number" type="text" maxlength="80" placeholder="Set once; leave blank if not assigned"></label>
         <label>Last name<input name="last_name" type="text" maxlength="120" required></label>

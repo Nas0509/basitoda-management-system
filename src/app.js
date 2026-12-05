@@ -5,6 +5,11 @@
   const password = document.querySelector('#password');
   const forgotButton = document.querySelector('#forgotPassword');
   const config = window.BASITODA_CONFIG || {};
+  const rules = window.BASITODA_RULES;
+  const membershipIssue = new URLSearchParams(window.location.search).get('membership');
+  if (Object.hasOwn(rules.memberAccessMessages, membershipIssue)) {
+    message.textContent = rules.memberAccessMessages[membershipIssue];
+  }
   document.querySelector('#year').textContent = new Date().getFullYear();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
 
@@ -56,6 +61,15 @@
         await client.auth.signOut();
         message.textContent = profile.account_status === 'pending' ? 'Your registration is waiting for Admin approval.' : 'This account is not approved for access. Contact the Admin.';
         return;
+      }
+      if (profile.role === 'member') {
+        const member = await client.from('members').select('member_date').eq('auth_user_id', auth.data.user.id).maybeSingle();
+        const issue = member.error ? 'unverified' : rules.memberAccessIssue(member.data?.member_date);
+        if (issue) {
+          await client.auth.signOut();
+          message.textContent = rules.memberAccessMessages[issue];
+          return;
+        }
       }
       window.location.assign('./dashboard.html');
     } catch (error) {
