@@ -9,6 +9,8 @@
   let membersRequest = 0;
   let editingMember = null;
   let paymentMember = null;
+  let historyMemberId;
+  let historyRequest = 0;
 
   const loadingCard = document.querySelector('#loadingCard');
   const loadingTitle = document.querySelector('#loadingTitle');
@@ -21,6 +23,9 @@
   const memberTableScroll = document.querySelector('#tableScroll');
   const memberMessage = document.querySelector('#memberMessage');
   const emptyMembers = document.querySelector('#emptyMembers');
+  const historyDialog = document.querySelector('#historyDialog');
+  const historyRows = document.querySelector('#historyRows');
+  const historyButtons = document.querySelectorAll('[data-history-type]');
   const dialog = document.querySelector('#memberDialog');
   const form = document.querySelector('#memberForm');
   const dialogMessage = document.querySelector('#dialogMessage');
@@ -179,23 +184,103 @@
     button.disabled = false; button.textContent = 'Download Excel';
   }
 
-  async function openHistory(member) {
-    const dialog = document.querySelector('#historyDialog');
-    document.querySelector('#historyMemberName').textContent = [member.first_name,member.last_name].filter(Boolean).join(' ') + ' · ID ' + (member.id_number || 'Not assigned');
-    const target = document.querySelector('#historyRows'); target.replaceChildren();
-    const result = await client.from('member_record_history').select('action,old_data,new_data,changed_by,changed_at').eq('member_id',member.id).order('changed_at',{ascending:false}).limit(50);
-    if (result.error) { const p=document.createElement('p');p.textContent='Could not load history: '+result.error.message;target.append(p); }
-    else if (!result.data?.length) { const p=document.createElement('p');p.textContent='No record changes have been logged yet.';target.append(p); }
-    else result.data.forEach(entry => {
-      const item=document.createElement('article');item.className='history-entry';
-      const title=document.createElement('strong');title.textContent=(entry.action==='deleted'?'Record deleted':'Record updated')+' · '+new Date(entry.changed_at).toLocaleString();
-      const by=document.createElement('p');by.textContent=entry.changed_by?'Updated by an authorized BASITODA account':'System update';item.append(title,by);
-      const oldData=entry.old_data||{};const newData=entry.new_data||{};const keys=[...new Set([...Object.keys(oldData),...Object.keys(newData)])].filter(key=>JSON.stringify(oldData[key])!==JSON.stringify(newData[key])&&key!=='updated_at');
-      if(keys.length){const list=document.createElement('ul');keys.forEach(key=>{const li=document.createElement('li');li.textContent=key.replaceAll('_',' ')+': '+String(oldData[key]??'—')+' → '+String(newData[key]??'—');list.append(li);});item.append(list);}
-      target.append(item);
-    });
-    dialog.showModal();
+  const butawAuditFields = new Set(['updated_at', 'butaw_paid_amount', 'butaw_year', 'membership_status']);
+
+  async function loadRecordChanges(memberId, request) {
+    const changes = [];
+    const batchSize = 100;
+    for (let offset = 0; changes.length < 50; offset += batchSize) {
+      const result = await client.from('member_record_history')
+        .select('action,old_data,new_data,changed_by,changed_at')
+        .eq('member_id', memberId).order('changed_at', { ascending: false })
+        .order('id', { ascending: false }).range(offset, offset + batchSize - 1);
+      if (request !== historyRequest) return [];
+      if (result.error) throw result.error;
+      for (const entry of result.data) {
+        const before = entry.old_data || {};
+        const after = entry.new_data || {};
+        const fields = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
+          key => !butawAuditFields.has(key) && JSON.stringify(before[key]) !== JSON.stringify(after[key])
+        );
+        if (entry.action === 'deleted' || fields.length) changes.push({ entry, before, after, fields });
+      }
+      if (result.data.length < batchSize) break;
+    }
+    return changes.slice(0, 50);
   }
+
+  function historyCard(title, detail) {
+    const card = document.createElement('article');
+    card.className = 'history-entry';
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    card.append(heading);
+    if (detail) {
+      const description = document.createElement('p');
+      description.textContent = detail;
+      card.append(description);
+    }
+    return card;
+  }
+
+  function renderRecordChange({ entry, before, after, fields }) {
+    const action = entry.action === 'deleted' ? 'Record deleted' : 'Record updated';
+    const title = action + ' · ' + new Date(entry.changed_at).toLocaleString();
+    const card = historyCard(title, entry.changed_by ? 'Updated by an authorized BASITODA account' : 'System update');
+    if (fields.length) {
+      const list = document.createElement('ul');
+      for (const field of fields) {
+        const row = document.createElement('li');
+        const label = field === 'area' ? 'Sector' : field.replaceAll('_', ' ');
+        row.textContent = label + ': ' + String(before[field] ?? '—') + ' → ' + String(after[field] ?? '—');
+        list.append(row);
+      }
+      card.append(list);
+    }
+    return card;
+  }
+
+  async function showMemberHistory(type) {
+    const request = ++historyRequest;
+    const memberId = historyMemberId;
+    historyButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.historyType === type)));
+    historyRows.textContent = 'Loading history…';
+    historyRows.scrollTop = 0;
+
+    try {
+      let cards;
+      let empty;
+      if (type === 'butaw') {
+        const result = await client.from('member_butaw_payments')
+          .select('amount_pesos,payment_date,receipt_reference').eq('member_id', memberId)
+          .order('payment_date', { ascending: false }).order('id', { ascending: false }).limit(50);
+        if (result.error) throw result.error;
+        cards = (result.data || []).map(payment => historyCard(
+          'PHP ' + payment.amount_pesos + ' · ' + new Date(payment.payment_date + 'T00:00:00').toLocaleDateString(),
+          payment.receipt_reference ? 'Receipt: ' + payment.receipt_reference : ''
+        ));
+        empty = 'No butaw payments have been recorded yet.';
+      } else {
+        const changes = await loadRecordChanges(memberId, request);
+        cards = changes.map(renderRecordChange);
+        empty = 'No record updates have been logged yet.';
+      }
+      if (request !== historyRequest || !historyDialog.open) return;
+      historyRows.replaceChildren(...cards);
+      if (!cards.length) historyRows.textContent = empty;
+    } catch (error) {
+      if (request === historyRequest && historyDialog.open) historyRows.textContent = 'Could not load history: ' + (error.message || 'Check your connection.');
+    }
+  }
+
+  function openHistory(member) {
+    historyMemberId = member.id;
+    document.querySelector('#historyMemberName').textContent =
+      [member.first_name, member.last_name].filter(Boolean).join(' ') + ' · ID ' + (member.id_number || 'Not assigned');
+    historyDialog.showModal();
+    showMemberHistory('records');
+  }
+
   async function openMemberId(member) {
     const dialog=document.querySelector('#memberIdDialog');
     dialog.querySelector('.member-id-sheet').dataset.terminal = (member.area || '').trim();
@@ -486,6 +571,7 @@
   document.querySelector('#closeMemberIdDialog').addEventListener('click',()=>document.querySelector('#memberIdDialog').close());
   document.querySelector('#closeMemberIdDialogButton').addEventListener('click',()=>document.querySelector('#memberIdDialog').close());
   document.querySelector('#printMemberIdButton').addEventListener('click',printMemberId);
+  historyButtons.forEach(button => button.addEventListener('click', () => showMemberHistory(button.dataset.historyType)));
   document.querySelector('#closeHistoryDialog').addEventListener('click',()=>document.querySelector('#historyDialog').close());
   document.querySelector('#dismissHistoryDialog').addEventListener('click',()=>document.querySelector('#historyDialog').close());
   document.querySelector('#historyDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
