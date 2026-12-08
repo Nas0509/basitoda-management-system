@@ -166,6 +166,30 @@
   function xmlEscape(value) {
     return String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
   }
+  async function loadCollectorNames(payments) {
+    const ids = [...new Set(payments.map(payment => payment.recorded_by).filter(Boolean))];
+    const names = new Map();
+    for (let offset = 0; offset < ids.length; offset += 50) {
+      const { data } = await client.from('access_requests').select('user_id,full_name,email')
+        .in('user_id', ids.slice(offset, offset + 50));
+      for (const account of data || []) {
+        const name = account.full_name?.trim() || account.email?.trim();
+        if (name) names.set(account.user_id, name);
+      }
+    }
+    return names;
+  }
+
+  function collectorLabel(payment, names) {
+    if (!payment.recorded_by) return 'Collector unavailable';
+    return names.get(payment.recorded_by) || 'Account ID: ' + payment.recorded_by;
+  }
+
+  function paymentCollectorDetails(payment, names) {
+    return 'Collected by: ' + collectorLabel(payment, names)
+      + (payment.receipt_reference ? ' · Receipt: ' + payment.receipt_reference : '');
+  }
+
   async function exportMembersToExcel() {
     const button = document.querySelector('#exportMembersButton');
     button.disabled = true; button.textContent = 'Preparing…';
@@ -185,18 +209,25 @@
         offset += batchSize;
       }
       const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','SECTOR',butawColumnLabel(filters).toUpperCase(),'STATUS'];
-      if (filters.period) headers.push('BUTAW PAYMENT DATES');
+      const collectorNames = filters.period
+        ? await loadCollectorNames(all.flatMap(member => member.member_butaw_payments || []))
+        : new Map();
+      if (filters.period) headers.push('BUTAW PAYMENT DATES', 'COLLECTED BY');
       const rows = all.map(member => {
         const date = member.member_date ? new Date(member.member_date + 'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
         const paid = currentYearButaw(member, filters.year);
         const values = [date,member.body_number,member.id_number,member.last_name,member.first_name,member.middle_initial,member.license_number,member.address,member.member_position,member.contact_number,member.area,filteredButaw(member, filters),membershipLabel(paid)];
         if (filters.period) {
-          values.push([...new Set((member.member_butaw_payments || []).map(payment => payment.payment_date))].sort().join(', '));
+          const payments = member.member_butaw_payments || [];
+          values.push(
+            [...new Set(payments.map(payment => payment.payment_date))].sort().join(', '),
+            [...new Set(payments.map(payment => collectorLabel(payment, collectorNames)))].join(', ')
+          );
         }
         return values;
       });
       const xmlRows = [headers, ...rows].map(row => '<Row>' + row.map(value => '<Cell><Data ss:Type="String">' + xmlEscape(value) + '</Data></Cell>').join('') + '</Row>').join('');
-      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/><Column ss:Width="90"/><Column ss:Width="185"/><Column ss:Width="85"/>' + (filters.period ? '<Column ss:Width="200"/>' : '') + xmlRows + '</Table></Worksheet></Workbook>';
+      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/><Column ss:Width="90"/><Column ss:Width="185"/><Column ss:Width="85"/>' + (filters.period ? '<Column ss:Width="200"/><Column ss:Width="230"/>' : '') + xmlRows + '</Table></Worksheet></Workbook>';
       const blob = new Blob([workbook], { type: 'application/vnd.ms-excel;charset=utf-8' });
       const url = URL.createObjectURL(blob); const link = document.createElement('a');
       const rangeName = filters.period ? filters.period.start + (filters.period.start === filters.period.end ? '' : '_to_' + filters.period.end) : filters.year;
@@ -274,12 +305,15 @@
       let empty;
       if (type === 'butaw') {
         const result = await client.from('member_butaw_payments')
-          .select('amount_pesos,payment_date,receipt_reference').eq('member_id', memberId)
+          .select('amount_pesos,payment_date,receipt_reference,recorded_by').eq('member_id', memberId)
           .order('payment_date', { ascending: false }).order('id', { ascending: false }).limit(50);
         if (result.error) throw result.error;
-        cards = (result.data || []).map(payment => historyCard(
+        if (request !== historyRequest || !historyDialog.open) return;
+        const payments = result.data || [];
+        const names = await loadCollectorNames(payments);
+        cards = payments.map(payment => historyCard(
           'PHP ' + payment.amount_pesos + ' · ' + new Date(payment.payment_date + 'T00:00:00').toLocaleDateString(),
-          payment.receipt_reference ? 'Receipt: ' + payment.receipt_reference : ''
+          paymentCollectorDetails(payment, names)
         ));
         empty = 'No butaw payments have been recorded yet.';
       } else {
@@ -361,7 +395,7 @@
   }
 
   function memberQuery(columns, filters, options) {
-    const payments = filters.period ? ',member_butaw_payments!inner(amount_pesos,payment_date)' : '';
+    const payments = filters.period ? ',member_butaw_payments!inner(amount_pesos,payment_date,recorded_by)' : '';
     let query = client.from('members')
       .select(columns + payments, options)
       .order('butaw_year', { ascending: false, nullsFirst: false })
@@ -540,11 +574,17 @@
   async function loadPaymentHistory(member) {
     const target = document.querySelector('#paymentHistory');
     target.replaceChildren();
-    const result = await client.from('member_butaw_payments').select('amount_pesos,payment_date,receipt_reference').eq('member_id', member.id).order('payment_date', { ascending: false }).limit(10);
+    const result = await client.from('member_butaw_payments').select('amount_pesos,payment_date,receipt_reference,recorded_by').eq('member_id', member.id).order('payment_date', { ascending: false }).limit(10);
     if (result.error) { const p = document.createElement('p'); p.textContent = 'Payment history is unavailable: ' + result.error.message; target.append(p); return; }
     if (!result.data.length) { const p = document.createElement('p'); p.textContent = 'No recorded payments yet.'; target.append(p); return; }
     const list = document.createElement('ul');
-    result.data.forEach(item => { const li = document.createElement('li'); li.textContent = item.payment_date + ' · PHP ' + item.amount_pesos + (item.receipt_reference ? ' · Receipt ' + item.receipt_reference : ''); list.append(li); });
+    const names = await loadCollectorNames(result.data);
+    if (paymentMember !== member) return;
+    for (const payment of result.data) {
+      const item = document.createElement('li');
+      item.textContent = payment.payment_date + ' · PHP ' + payment.amount_pesos + ' · ' + paymentCollectorDetails(payment, names);
+      list.append(item);
+    }
     target.append(list);
   }
 
