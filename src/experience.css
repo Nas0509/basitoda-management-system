@@ -339,7 +339,16 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   color: var(--id-green);
 }
 .id-classic-heading img { width: 100%; height: auto; margin-top: 2cqw; }
-.id-classic-heading .id-classic-seal { clip-path: circle(48%); }
+.id-classic-heading .id-classic-seal-default { clip-path: circle(48%); }
+.id-classic-heading .id-classic-seal-sector,
+.member-id-sheet:is([data-terminal="East" i], [data-terminal="Central" i], [data-terminal="West" i]) .id-classic-seal-default {
+  display: none;
+}
+.member-id-sheet[data-terminal="East" i] .id-classic-seal-sector[data-sector="East"],
+.member-id-sheet[data-terminal="Central" i] .id-classic-seal-sector[data-sector="Central"],
+.member-id-sheet[data-terminal="West" i] .id-classic-seal-sector[data-sector="West"] {
+  display: block;
+}
 .id-classic-heading strong { display: block; font-size: 5.3cqw; font-weight: 900; line-height: 1.02; }
 .id-classic-heading strong span { display: block; white-space: nowrap; }
 .id-classic-heading p { margin: 1.5cqw 0; font-size: 2.8cqw; font-weight: 700; line-height: 1.17; text-transform: uppercase; }
