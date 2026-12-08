@@ -386,12 +386,14 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
 .id-classic-name {
   display: block;
   margin: 1.4cqw 0;
-  font-size: 5.2cqw;
-  line-height: 1.12;
+  padding-bottom: 1cqw;
+  border-bottom: 1px solid var(--id-green);
+  font-size: 5.7cqw;
+  line-height: 1.08;
   font-weight: 700;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
-.id-classic-name strong { text-transform: uppercase; }
 .id-classic-certification p { margin: 1cqw auto; max-width: 90%; color: var(--id-green); font-size: 3.45cqw; font-weight: 700; line-height: 1.17; }
 .id-classic-dates { display: grid; grid-template-columns: repeat(2, 37%); justify-content: space-between; margin-top: auto; padding-top: 2cqw; }
 .id-classic-president { width: 85%; margin: 5cqw auto 0; padding-top: 5cqw; text-align: center; }
