@@ -307,12 +307,16 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   border-top: 5px solid #163452;
   border-radius: 10px;
   background: #fff;
-  color: #163452;
+  color: var(--id-accent, #27745f);
   box-shadow: 0 4px 18px #14203312;
 }
+.member-id-sheet[data-terminal="East" i] { --id-accent: #17569b; }
+.member-id-sheet[data-terminal="Central" i] { --id-accent: #a92532; }
+.member-id-sheet[data-terminal="West" i] { --id-accent: #27745f; }
+
 .id-classic {
-  --id-green: #27745f;
-  --id-ink: #1d2927;
+  --id-green: var(--id-accent, #27745f);
+  --id-ink: var(--id-green);
   position: relative;
   isolation: isolate;
   color: var(--id-ink);
@@ -335,18 +339,25 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   color: var(--id-green);
 }
 .id-classic-heading img { width: 100%; margin-top: 2cqw; }
-.id-classic-heading strong { display: block; font-size: 6cqw; font-weight: 900; line-height: .96; }
+.id-classic-heading strong { display: block; font-size: 5.3cqw; font-weight: 900; line-height: 1.02; }
+.id-classic-heading strong span { display: block; white-space: nowrap; }
 .id-classic-heading p { margin: 1.5cqw 0; font-size: 2.8cqw; font-weight: 700; line-height: 1.17; text-transform: uppercase; }
 .id-classic-heading small { display: block; font-size: 2.45cqw; text-transform: uppercase; }
 .id-classic-identity {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44% minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
   align-items: center;
   gap: 3cqw;
   margin-top: 3cqw;
   text-align: center;
 }
+.id-classic-identity > .id-classic-line { grid-area: 2 / 1; align-self: end; }
+.id-classic-body { display: contents; }
+.id-classic-body .id-classic-line { grid-area: 2 / 3; align-self: end; }
+.id-classic-body .id-classic-position { grid-area: 3 / 3; }
 .id-classic-photo {
+  grid-area: 1 / 2 / 5 / 3;
   display: grid;
   place-items: center;
   aspect-ratio: 1.1;
@@ -372,16 +383,15 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
 .id-classic-position { display: block; margin-top: 2cqw; font-size: 3.25cqw; text-transform: uppercase; overflow-wrap: anywhere; }
 .id-classic-certification { margin: 2.8cqw 0 0; text-align: center; }
 .id-classic-certification > span { color: var(--id-green); font-size: 5cqw; font-weight: 700; }
-.id-classic-certification strong {
+.id-classic-name {
   display: block;
   margin: 1.4cqw 0;
-  padding-bottom: 1cqw;
-  border-bottom: 1px solid var(--id-green);
-  font-size: 5.7cqw;
-  line-height: 1.08;
-  text-transform: uppercase;
+  font-size: 5.2cqw;
+  line-height: 1.12;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
+.id-classic-name strong { text-transform: uppercase; }
 .id-classic-certification p { margin: 1cqw auto; max-width: 90%; color: var(--id-green); font-size: 3.45cqw; font-weight: 700; line-height: 1.17; }
 .id-classic-dates { display: grid; grid-template-columns: repeat(2, 37%); justify-content: space-between; margin-top: auto; padding-top: 2cqw; }
 .id-classic-president { width: 85%; margin: 5cqw auto 0; padding-top: 5cqw; text-align: center; }

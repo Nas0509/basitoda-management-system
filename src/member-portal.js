@@ -50,6 +50,7 @@
     const titleCase=value=>String(value||'').trim().toLocaleLowerCase().replace(/(^|[\s'-])([a-z])/g,(_,separator,letter)=>separator+letter.toLocaleUpperCase());
     const lastName=titleCase(member.last_name),firstName=titleCase(member.first_name),middleInitial=String(member.middle_initial||'').trim().replace(/\./g,'').charAt(0).toLocaleUpperCase();
     const idDisplayName=[firstName,middleInitial?middleInitial+'.':'',lastName].filter(Boolean).join(' ');
+    $('.member-digital-id-sheet').dataset.terminal = (member.area || '').trim();
     $('#memberIdName').textContent=idDisplayName||'BASITODA Member';$('#memberIdNumber').textContent=member.id_number||'Not assigned';$('#memberIdBodyNumber').textContent=member.body_number||'—';$('#memberIdPosition').textContent=member.member_position||'BASITODA MEMBER';$('#memberIdAddress').textContent=member.address||'—';
     const issuedDate=member.member_date?new Date(member.member_date+'T00:00:00'):new Date();const expiryDate=new Date(issuedDate);expiryDate.setFullYear(expiryDate.getFullYear()+1);
     $('#memberIdIssued').textContent=issuedDate.toLocaleDateString();$('#memberIdValid').textContent=expiryDate.toLocaleDateString();

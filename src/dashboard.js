@@ -198,6 +198,7 @@
   }
   async function openMemberId(member) {
     const dialog=document.querySelector('#memberIdDialog');
+    dialog.querySelector('.member-id-sheet').dataset.terminal = (member.area || '').trim();
     const titleCase=value=>String(value||'').trim().toLocaleLowerCase().replace(/(^|[\s'-])([a-z])/g,(_,separator,letter)=>separator+letter.toLocaleUpperCase());
     const lastName=titleCase(member.last_name),firstName=titleCase(member.first_name),middleInitial=String(member.middle_initial||'').trim().replace(/\./g,'').charAt(0).toLocaleUpperCase();
     const displayName=[firstName,middleInitial?middleInitial+'.':'',lastName].filter(Boolean).join(' ');
