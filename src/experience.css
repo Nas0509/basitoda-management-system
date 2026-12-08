@@ -310,138 +310,118 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   color: #163452;
   box-shadow: 0 4px 18px #14203312;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-brand {
+.id-classic {
+  --id-green: #27745f;
+  --id-ink: #1d2927;
+  position: relative;
+  isolation: isolate;
+  color: var(--id-ink);
+  font-family: Arial, sans-serif;
+}
+.id-classic::before {
+  position: absolute;
+  z-index: -1;
+  inset: 32% 12% 12%;
+  background: url("../assets/logo.jpg") center / contain no-repeat;
+  opacity: .065;
+  content: '';
+}
+.id-classic-heading {
+  display: grid;
+  grid-template-columns: 23% minmax(0, 1fr) 23%;
+  align-items: start;
   gap: 3cqw;
-  padding: 0 0 3cqw;
-  border-bottom: 1px solid #cad5e2;
+  text-align: center;
+  color: var(--id-green);
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-brand img {
-  width: 12cqw;
-  height: 12cqw;
-  object-fit: contain;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-brand strong {
-  font-size: 4.6cqw;
-  line-height: 1.1;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) :is(.id-brand, .id-front-numbers, .id-front-meta, .id-back-fields) span {
-  color: #526478;
-  font-size: 2.8cqw;
-  line-height: 1.15;
-  letter-spacing: .065em;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-identity {
+.id-classic-heading img { width: 100%; margin-top: 2cqw; }
+.id-classic-heading strong { display: block; font-size: 6cqw; font-weight: 900; line-height: .96; }
+.id-classic-heading p { margin: 1.5cqw 0; font-size: 2.8cqw; font-weight: 700; line-height: 1.17; text-transform: uppercase; }
+.id-classic-heading small { display: block; font-size: 2.45cqw; text-transform: uppercase; }
+.id-classic-identity {
   display: grid;
-  grid-template-columns: 29% minmax(0, 1fr);
-  gap: 5cqw;
-  align-items: center;
-  padding: 4cqw 0 0;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-photo {
-  width: 100%;
-  height: 34cqw;
-  min-height: 0;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-numbers {
-  gap: 2cqw;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-numbers b {
-  font-size: 5.4cqw;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-name {
-  padding: 3cqw 0 2cqw;
-  text-align: left;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-name > strong {
-  font-size: 6.2cqw;
-  line-height: 1.05;
-  overflow-wrap: anywhere;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-name > b {
-  font-size: 3.1cqw;
-  color: #16644f;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-name p {
-  margin: 1.5cqw 0 0;
-  font-size: 3.1cqw;
-  line-height: 1.25;
-}
-.id-front-details {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 37%;
+  grid-template-columns: minmax(0, 1fr) 44% minmax(0, 1fr);
   align-items: center;
   gap: 3cqw;
-  margin-top: auto;
-  padding-block: 2cqw;
-  border-top: 1px solid #cad5e2;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-meta {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5cqw;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-qr {
-  gap: 1cqw;
-  padding: 0;
+  margin-top: 3cqw;
   text-align: center;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-qr > div {
-  padding: 2cqw;
+.id-classic-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.1;
+  padding: 3cqw;
+  border: 1px solid #83928d;
   background: #fff;
+  overflow: hidden;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-qr :is(img, canvas) {
-  width: 27cqw !important;
-  height: 27cqw !important;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-front-qr > span {
-  font-size: 2.4cqw;
-  line-height: 1.15;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) :is(.id-front-meta, .id-back-fields) b {
-  font-size: 3.6cqw;
-  line-height: 1.18;
+.id-classic-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.id-classic-photo img:not([src]), .id-classic-photo img[hidden] { display: none; }
+.id-classic-photo span { font-size: 2.8cqw; color: var(--id-green); }
+.id-classic-line { text-align: center; min-width: 0; }
+.id-classic-line b {
+  display: block;
+  min-height: 5cqw;
+  padding-bottom: .6cqw;
+  border-bottom: 1px solid var(--id-green);
+  font-size: 4.1cqw;
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-back-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  gap: 3cqw;
-  padding: 4cqw 0 0;
+.id-classic-line span { display: block; margin-top: .8cqw; color: var(--id-green); font-size: 3.35cqw; font-weight: 700; }
+.id-classic-position { display: block; margin-top: 2cqw; font-size: 3.25cqw; text-transform: uppercase; overflow-wrap: anywhere; }
+.id-classic-certification { margin: 2.8cqw 0 0; text-align: center; }
+.id-classic-certification > span { color: var(--id-green); font-size: 5cqw; font-weight: 700; }
+.id-classic-certification strong {
+  display: block;
+  margin: 1.4cqw 0;
+  padding-bottom: 1cqw;
+  border-bottom: 1px solid var(--id-green);
+  font-size: 5.7cqw;
+  line-height: 1.08;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-back-fields > div {
-  padding-bottom: 2cqw;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-back-fields .wide {
-  min-height: 0;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-president-signature {
-  align-self: center;
-  width: 66%;
-  margin: auto 0 3cqw;
-  padding-top: 1.5cqw;
-  border-top: 1px solid #526478;
-  color: #163452;
-  font-size: 3.1cqw;
+.id-classic-certification p { margin: 1cqw auto; max-width: 90%; color: var(--id-green); font-size: 3.45cqw; font-weight: 700; line-height: 1.17; }
+.id-classic-dates { display: grid; grid-template-columns: repeat(2, 37%); justify-content: space-between; margin-top: auto; padding-top: 2cqw; }
+.id-classic-president { width: 85%; margin: 5cqw auto 0; padding-top: 5cqw; text-align: center; }
+.id-classic-president span,
+.id-classic-member-signature span {
+  display: block;
+  padding-top: 1cqw;
+  border-top: 1px solid var(--id-green);
+  color: var(--id-green);
+  font-size: 3.65cqw;
   font-weight: 700;
-  text-align: center;
 }
-:is(#memberIdDialog, .member-digital-id-sheet) .id-back-note {
-  margin: 0 0 3cqw;
-  padding: 2.5cqw;
-  font-size: 3.1cqw;
-  line-height: 1.25;
-}
-:is(#memberIdDialog, .member-digital-id-sheet) .id-footer {
+.id-classic-back-body { padding-top: 4cqw; }
+.id-classic-write {
+  display: flex;
+  align-items: baseline;
+  gap: 2cqw;
+  min-height: 7cqw;
   margin: 0;
-  padding: 2cqw 0 0;
-  color: #526478;
-  font-size: 2.6cqw;
+  padding-block: 1cqw;
+  border-bottom: 1px solid var(--id-green);
+  font-size: 3.75cqw;
   line-height: 1.15;
 }
+.id-classic-write span { flex: none; color: var(--id-green); font-weight: 700; }
+.id-classic-write b { min-width: 0; overflow-wrap: anywhere; }
+.id-classic-personal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqw; margin-top: 2cqw; }
+.id-classic-personal .id-classic-line span { font-size: 3cqw; }
+.id-classic-emergency { margin-top: 6cqw; }
+.id-classic-emergency h3 { margin: 0 0 1cqw; color: var(--id-green); font-size: 3.55cqw; text-decoration: underline; }
+.id-classic-verify { display: grid; justify-items: center; gap: .75cqw; margin: auto 0 2cqw; padding-top: 2cqw; }
+.id-classic-verify > div { padding: 2cqw; background: #fff; }
+.id-classic-verify > div:empty { display: none; }
+.id-classic-verify :is(img, canvas) { width: 22cqw !important; height: 22cqw !important; }
+.id-classic-verify > span { color: var(--id-green); font-size: 2.5cqw; font-weight: 700; }
+.id-classic-signatures { display: grid; grid-template-columns: 44% minmax(0, 1fr); align-items: end; gap: 4cqw; text-align: center; }
+.id-classic-member-signature { padding-bottom: 2.5cqw; }
+.id-classic-member-signature span, .id-classic-thumb span { font-size: 2.9cqw; }
+.id-classic-thumb { display: grid; align-items: end; min-height: 19cqw; padding: 1cqw; border: 1px solid #83928d; color: var(--id-green); font-weight: 700; }
+
 @media screen and (max-width: 620px) {
   #memberIdDialog .member-id-sheet,
   .member-digital-id.member-digital-id-sheet {

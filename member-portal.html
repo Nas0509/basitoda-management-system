@@ -51,19 +51,52 @@
         <div class="member-page-heading"><div class="eyebrow form-eyebrow">MEMBERSHIP CARD</div><h1 id="memberIdHeading">Your BASITODA ID</h1><p>Preview the front and back. Admin prints each side at 9 × 13 cm, double-sided; Officer scans the QR code.</p></div>
         <section class="member-portal-panel member-id-panel">
           <article class="member-id-card member-id-sheet member-digital-id member-digital-id-sheet">
-            <section class="id-face id-face-front" aria-label="Front of member ID">
-              <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></header>
-              <div class="id-front-identity"><div class="id-photo"><img id="memberIdPhoto" alt="Member portrait" hidden><span id="memberIdPhotoLabel">MEMBER PHOTO</span></div><div class="id-front-numbers"><div><span>ID NO.</span><b id="memberIdNumber">Not assigned</b></div><div><span>BODY NO.</span><b id="memberIdBodyNumber">—</b></div></div></div>
-              <div class="id-front-name"><strong id="memberIdName">Member name</strong><b id="memberIdPosition">BASITODA MEMBER</b><p>Certified member of the Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association.</p></div>
-              <div class="id-front-details"><div class="id-front-meta"><div><span>TERMINAL</span><b id="memberIdArea">—</b></div><div><span>DATE ISSUED</span><b id="memberIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="memberIdValid">—</b></div></div><div class="id-front-qr"><div id="memberIdQr"></div><span>SCAN TO VERIFY MEMBERSHIP</span></div></div>
-              <footer class="id-footer"><span>BASITODA MEMBERSHIP CARD</span></footer>
+            <section class="id-face id-face-front id-classic" aria-label="Front of member ID">
+              <header class="id-classic-heading">
+                <img src="./assets/logo.jpg" alt="">
+                <div><strong>CONFEDERATED<br>BASITODA, INC.</strong>
+                  <p>Confederated East, West &amp; Central Bagong Silang Tricycle Operators and Drivers Association (BASITODA), Inc.</p>
+                  <small>Bagong Silang, Caloocan City</small>
+                </div>
+              </header>
+              <div class="id-classic-identity">
+                <div class="id-classic-line"><b id="memberIdNumber">—</b><span>ID No.</span></div>
+                <div class="id-classic-photo"><img id="memberIdPhoto" alt="Member portrait"><span id="memberIdPhotoLabel">Member photo</span></div>
+                <div><div class="id-classic-line"><b id="memberIdBodyNumber">—</b><span>Body No.</span></div><strong class="id-classic-position" id="memberIdPosition">BASITODA MEMBER</strong></div>
+              </div>
+              <div class="id-classic-certification">
+                <span>This is to certify that</span>
+                <strong id="memberIdName">Member name</strong>
+                <p>is a bona fide member of Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association (BASITODA), Inc.</p>
+              </div>
+              <div class="id-classic-dates">
+                <div class="id-classic-line"><b id="memberIdIssued">—</b><span>Date Issued</span></div>
+                <div class="id-classic-line"><b id="memberIdValid">—</b><span>Valid Until</span></div>
+              </div>
+              <div class="id-classic-president"><span>President</span></div>
             </section>
-            <section class="id-face id-face-back" aria-label="Back of member ID">
-              <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER INFORMATION</span></div></header>
-              <div class="id-back-fields"><div class="wide"><span>ADDRESS</span><b id="memberIdAddress">—</b></div><div><span>CONTACT NUMBER</span><b id="memberIdContact">—</b></div><div><span>DRIVER LICENSE NO.</span><b id="memberIdLicense">—</b></div><div><span>POSITION</span><b id="memberIdBackPosition">—</b></div><div><span>ASSIGNED TERMINAL</span><b id="memberIdBackArea">—</b></div><div><span>MEMBER ID</span><b id="memberIdBackNumber">—</b></div><div><span>BODY NUMBER</span><b id="memberIdBackBodyNumber">—</b></div></div>
-              <p class="id-president-signature">President</p>
-              <p class="id-back-note">Verify this ID by scanning the QR code on the front.</p>
-              <footer class="id-footer"><span>PLEASE RETURN IF FOUND</span></footer>
+            <section class="id-face id-face-back id-classic" aria-label="Back of member ID">
+              <div class="id-classic-back-body">
+                <p class="id-classic-write"><span>Address</span><b id="memberIdAddress"></b></p>
+                <p class="id-classic-write"><span>Birthday</span></p>
+                <div class="id-classic-personal">
+                  <div class="id-classic-line"><b></b><span>Sex</span></div>
+                  <div class="id-classic-line"><b></b><span>Civil Status</span></div>
+                  <div class="id-classic-line"><b></b><span>Height</span></div>
+                  <div class="id-classic-line"><b></b><span>Weight</span></div>
+                </div>
+                <div class="id-classic-emergency">
+                  <h3>Person to notify in case of emergency</h3>
+                  <p class="id-classic-write"><span>Name</span></p>
+                  <p class="id-classic-write"><span>Address</span></p>
+                  <p class="id-classic-write"><span>Contact No.</span></p>
+                </div>
+              </div>
+              <div class="id-classic-verify"><div id="memberIdQr"></div><span>Scan to verify membership</span></div>
+              <div class="id-classic-signatures">
+                <div class="id-classic-member-signature"><span>Signature of Member</span></div>
+                <div class="id-classic-thumb"><span>Member’s Right Thumbmark</span></div>
+              </div>
             </section>
           </article>
           <p class="member-id-note">If your photo or member number is missing, contact the BASITODA Admin.</p>

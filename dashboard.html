@@ -135,19 +135,52 @@
   <dialog class="id-print-dialog" id="memberIdDialog" aria-labelledby="printDialogTitle">
     <div class="id-print-toolbar"><div><div class="eyebrow form-eyebrow">MEMBER ID CARD</div><h2 id="printDialogTitle">Print member ID</h2><p>9 × 13 cm per side · 100% scale · Double-sided, flip on long edge</p></div><button id="closeMemberIdDialog" class="dialog-close" type="button" aria-label="Close">×</button></div>
     <article class="member-id-card member-id-sheet" id="memberIdCard">
-      <section class="id-face id-face-front" aria-label="Front of member ID">
-        <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER IDENTIFICATION</span></div></header>
-        <div class="id-front-identity"><div class="id-photo"><img id="printIdPhoto" alt="Member portrait"><span id="printIdPhotoLabel">MEMBER PHOTO</span></div><div class="id-front-numbers"><div><span>ID NO.</span><b id="printIdNumber">—</b></div><div><span>BODY NO.</span><b id="printIdBodyNumber">—</b></div></div></div>
-        <div class="id-front-name"><strong id="printIdName">Member name</strong><b id="printIdPosition">BASITODA MEMBER</b><p>Certified member of the Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association.</p></div>
-        <div class="id-front-details"><div class="id-front-meta"><div><span>TERMINAL</span><b id="printIdArea">—</b></div><div><span>DATE ISSUED</span><b id="printIdIssued">—</b></div><div><span>VALID UNTIL</span><b id="printIdValid">—</b></div></div><div class="id-front-qr"><div id="printIdQr"></div><span>SCAN TO VERIFY MEMBERSHIP</span></div></div>
-        <footer class="id-footer"><span>BASITODA MEMBERSHIP CARD</span></footer>
+      <section class="id-face id-face-front id-classic" aria-label="Front of member ID">
+        <header class="id-classic-heading">
+          <img src="./assets/logo.jpg" alt="">
+          <div><strong>CONFEDERATED<br>BASITODA, INC.</strong>
+            <p>Confederated East, West &amp; Central Bagong Silang Tricycle Operators and Drivers Association (BASITODA), Inc.</p>
+            <small>Bagong Silang, Caloocan City</small>
+          </div>
+        </header>
+        <div class="id-classic-identity">
+          <div class="id-classic-line"><b id="printIdNumber">—</b><span>ID No.</span></div>
+          <div class="id-classic-photo"><img id="printIdPhoto" alt="Member portrait"><span id="printIdPhotoLabel">Member photo</span></div>
+          <div><div class="id-classic-line"><b id="printIdBodyNumber">—</b><span>Body No.</span></div><strong class="id-classic-position" id="printIdPosition">BASITODA MEMBER</strong></div>
+        </div>
+        <div class="id-classic-certification">
+          <span>This is to certify that</span>
+          <strong id="printIdName">Member name</strong>
+          <p>is a bona fide member of Confederated East, West &amp; Central Bagong Silang Tricycle Operators &amp; Drivers Association (BASITODA), Inc.</p>
+        </div>
+        <div class="id-classic-dates">
+          <div class="id-classic-line"><b id="printIdIssued">—</b><span>Date Issued</span></div>
+          <div class="id-classic-line"><b id="printIdValid">—</b><span>Valid Until</span></div>
+        </div>
+        <div class="id-classic-president"><span>President</span></div>
       </section>
-      <section class="id-face id-face-back" aria-label="Back of member ID">
-        <header class="id-brand"><img src="./assets/logo.jpg" alt=""><div><strong>CONFEDERATED BASITODA, INC.</strong><span>MEMBER INFORMATION</span></div></header>
-        <div class="id-back-fields"><div class="wide"><span>ADDRESS</span><b id="printIdAddress">—</b></div><div><span>CONTACT NUMBER</span><b id="printIdContact">—</b></div><div><span>DRIVER LICENSE NO.</span><b id="printIdLicense">—</b></div><div><span>POSITION</span><b id="printIdBackPosition">—</b></div><div><span>ASSIGNED TERMINAL</span><b id="printIdBackArea">—</b></div><div><span>MEMBER ID</span><b id="printIdBackNumber">—</b></div><div><span>BODY NUMBER</span><b id="printIdBackBodyNumber">—</b></div></div>
-        <p class="id-president-signature">President</p>
-        <p class="id-back-note">Verify this ID by scanning the QR code on the front.</p>
-        <footer class="id-footer"><span>PLEASE RETURN IF FOUND</span></footer>
+      <section class="id-face id-face-back id-classic" aria-label="Back of member ID">
+        <div class="id-classic-back-body">
+          <p class="id-classic-write"><span>Address</span><b id="printIdAddress"></b></p>
+          <p class="id-classic-write"><span>Birthday</span></p>
+          <div class="id-classic-personal">
+            <div class="id-classic-line"><b></b><span>Sex</span></div>
+            <div class="id-classic-line"><b></b><span>Civil Status</span></div>
+            <div class="id-classic-line"><b></b><span>Height</span></div>
+            <div class="id-classic-line"><b></b><span>Weight</span></div>
+          </div>
+          <div class="id-classic-emergency">
+            <h3>Person to notify in case of emergency</h3>
+            <p class="id-classic-write"><span>Name</span></p>
+            <p class="id-classic-write"><span>Address</span></p>
+            <p class="id-classic-write"><span>Contact No.</span></p>
+          </div>
+        </div>
+        <div class="id-classic-verify"><div id="printIdQr"></div><span>Scan to verify membership</span></div>
+        <div class="id-classic-signatures">
+          <div class="id-classic-member-signature"><span>Signature of Member</span></div>
+          <div class="id-classic-thumb"><span>Member’s Right Thumbmark</span></div>
+        </div>
       </section>
     </article>
     <div class="id-print-actions"><button class="secondary-action" id="closeMemberIdDialogButton" type="button">Close</button><button class="primary-action" id="printMemberIdButton" type="button">Print ID</button></div>
