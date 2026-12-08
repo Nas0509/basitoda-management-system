@@ -91,11 +91,26 @@
         </label>
         <button class="secondary-action" id="clearSearchButton" type="button">Clear filters</button>
       </div>
+      <div class="butaw-period-filters">
+        <label class="member-filter" for="memberPaymentPeriod">
+          <span>Butaw payments</span>
+          <select id="memberPaymentPeriod">
+            <option value="">Any date</option>
+            <option value="day">By day</option>
+            <option value="week">By week</option>
+          </select>
+        </label>
+        <label class="member-filter" id="memberPaymentDateField" for="memberPaymentDate" hidden>
+          <span>Date</span>
+          <input id="memberPaymentDate" type="date" aria-describedby="memberPaymentRange">
+        </label>
+        <p id="memberPaymentRange" aria-live="polite" hidden></p>
+      </div>
       <p class="table-message" id="memberMessage" role="status" aria-live="polite">Loading member records…</p>
       <div class="table-scroll" id="tableScroll">
         <table class="member-table">
           <colgroup><col style="width:90px"><col style="width:76px"><col style="width:108px"><col style="width:108px"><col style="width:55px"><col style="width:130px"><col style="width:235px"><col style="width:150px"><col style="width:110px"><col style="width:200px"><col style="width:105px"><col style="width:72px"></colgroup>
-          <thead><tr><th scope="col">Sector</th><th>ID number</th><th>Last name</th><th>First name</th><th>MI</th><th>License number</th><th>Address</th><th>Contact number</th><th>Date</th><th>Butaw collected this year</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th scope="col">Sector</th><th>ID number</th><th>Last name</th><th>First name</th><th>MI</th><th>License number</th><th>Address</th><th>Contact number</th><th>Date</th><th id="memberButawColumn">Butaw collected this year</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="memberRows"></tbody>
         </table>
         <div class="table-empty hidden" id="emptyMembers"></div>

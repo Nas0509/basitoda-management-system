@@ -20,6 +20,10 @@
   const memberSearch = document.querySelector('#memberSearch');
   const memberTerminal = document.querySelector('#memberTerminal');
   const memberStatus = document.querySelector('#memberStatus');
+  const memberPaymentPeriod = document.querySelector('#memberPaymentPeriod');
+  const memberPaymentDate = document.querySelector('#memberPaymentDate');
+  const memberPaymentDateField = document.querySelector('#memberPaymentDateField');
+  const memberPaymentRange = document.querySelector('#memberPaymentRange');
   const memberTableScroll = document.querySelector('#tableScroll');
   const memberMessage = document.querySelector('#memberMessage');
   const emptyMembers = document.querySelector('#emptyMembers');
@@ -64,7 +68,19 @@
     return paid >= ACTIVE_MEMBER_THRESHOLD ? 'Active' : 'Inactive';
   }
 
-  function renderMember(member, year) {
+  function filteredButaw(member, filters) {
+    if (!filters.period) return currentYearButaw(member, filters.year);
+    return (member.member_butaw_payments || []).reduce(
+      (total, payment) => total + Number(payment.amount_pesos), 0
+    );
+  }
+
+  function butawColumnLabel(filters) {
+    if (!filters.period) return 'Butaw collected this year';
+    return filters.period.start === filters.period.end ? 'Butaw paid that day' : 'Butaw paid that week';
+  }
+
+  function renderMember(member, filters) {
     const row = document.createElement('tr');
     row.append(
       textCell(member.area, 'Sector'),
@@ -77,10 +93,10 @@
       textCell(member.contact_number, 'Contact'),
       textCell(member.member_date, 'Date')
     );
-    const paidThisYear = currentYearButaw(member, year);
+    const paidThisYear = currentYearButaw(member, filters.year);
     const paymentCell = document.createElement('td');
-    paymentCell.textContent = 'PHP ' + paidThisYear + ' collected';
-    paymentCell.dataset.label = 'Butaw collected this year';
+    paymentCell.textContent = 'PHP ' + filteredButaw(member, filters) + ' collected';
+    paymentCell.dataset.label = butawColumnLabel(filters);
     const statusCell = document.createElement('td');
     statusCell.dataset.label = 'Status';
     const badge = document.createElement('span');
@@ -168,17 +184,23 @@
         if (!result.data || result.data.length < batchSize) break;
         offset += batchSize;
       }
-      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','SECTOR','BUTAW COLLECTED THIS YEAR','STATUS'];
+      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','SECTOR',butawColumnLabel(filters).toUpperCase(),'STATUS'];
+      if (filters.period) headers.push('BUTAW PAYMENT DATES');
       const rows = all.map(member => {
         const date = member.member_date ? new Date(member.member_date + 'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
         const paid = currentYearButaw(member, filters.year);
-        return [date,member.body_number,member.id_number,member.last_name,member.first_name,member.middle_initial,member.license_number,member.address,member.member_position,member.contact_number,member.area,paid,membershipLabel(paid)];
+        const values = [date,member.body_number,member.id_number,member.last_name,member.first_name,member.middle_initial,member.license_number,member.address,member.member_position,member.contact_number,member.area,filteredButaw(member, filters),membershipLabel(paid)];
+        if (filters.period) {
+          values.push([...new Set((member.member_butaw_payments || []).map(payment => payment.payment_date))].sort().join(', '));
+        }
+        return values;
       });
       const xmlRows = [headers, ...rows].map(row => '<Row>' + row.map(value => '<Cell><Data ss:Type="String">' + xmlEscape(value) + '</Data></Cell>').join('') + '</Row>').join('');
-      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/><Column ss:Width="90"/><Column ss:Width="185"/><Column ss:Width="85"/>' + xmlRows + '</Table></Worksheet></Workbook>';
+      const workbook = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="BASITODA Members"><Table><Column ss:Width="105"/><Column ss:Width="70"/><Column ss:Width="65"/><Column ss:Width="130"/><Column ss:Width="130"/><Column ss:Width="45"/><Column ss:Width="100"/><Column ss:Width="260"/><Column ss:Width="110"/><Column ss:Width="115"/><Column ss:Width="90"/><Column ss:Width="185"/><Column ss:Width="85"/>' + (filters.period ? '<Column ss:Width="200"/>' : '') + xmlRows + '</Table></Worksheet></Workbook>';
       const blob = new Blob([workbook], { type: 'application/vnd.ms-excel;charset=utf-8' });
       const url = URL.createObjectURL(blob); const link = document.createElement('a');
-      link.href = url; link.download = 'BASITODA-member-masterlist-' + filters.year + '.xls'; link.click(); URL.revokeObjectURL(url);
+      const rangeName = filters.period ? filters.period.start + (filters.period.start === filters.period.end ? '' : '_to_' + filters.period.end) : filters.year;
+      link.href = url; link.download = 'BASITODA-member-masterlist-' + rangeName + '.xls'; link.click(); URL.revokeObjectURL(url);
       memberMessage.textContent = 'Downloaded ' + all.length + ' member records as an Excel spreadsheet.';
     } catch (error) { memberMessage.className = 'table-message table-error'; memberMessage.textContent = 'Could not export the masterlist: ' + (error.message || 'Check your connection.'); }
     button.disabled = false; button.textContent = 'Download Excel';
@@ -318,18 +340,30 @@
     next.disabled = (page + 1) * PAGE_SIZE >= total;
   }
 
+  function paymentDateRange(mode, date) {
+    if (!mode || !date) return null;
+    if (mode === 'day') return { start: date, end: date };
+    const monday = new Date(date + 'T00:00:00Z');
+    monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+    const sunday = new Date(monday);
+    sunday.setUTCDate(monday.getUTCDate() + 6);
+    return { start: monday.toISOString().slice(0, 10), end: sunday.toISOString().slice(0, 10) };
+  }
+
   function readMemberFilters() {
     return {
       search: memberSearch.value.trim().replace(/[^a-z0-9\s-]/gi, ' ').replace(/\s+/g, ' ').trim(),
       terminal: memberTerminal.value,
       status: memberStatus.value,
-      year: new Date().getFullYear()
+      year: new Date().getFullYear(),
+      period: paymentDateRange(memberPaymentPeriod.value, memberPaymentDate.value)
     };
   }
 
   function memberQuery(columns, filters, options) {
+    const payments = filters.period ? ',member_butaw_payments!inner(amount_pesos,payment_date)' : '';
     let query = client.from('members')
-      .select(columns, options)
+      .select(columns + payments, options)
       .order('butaw_year', { ascending: false, nullsFirst: false })
       .order('butaw_paid_amount', { ascending: false })
       .order('last_name', { ascending: true })
@@ -337,6 +371,10 @@
       .order('id', { ascending: true });
 
     if (filters.terminal) query = query.ilike('area', filters.terminal);
+    if (filters.period) {
+      query = query.gte('member_butaw_payments.payment_date', filters.period.start)
+        .lte('member_butaw_payments.payment_date', filters.period.end);
+    }
 
     const groups = [];
     if (filters.search) {
@@ -364,6 +402,7 @@
     if (memberTableScroll) memberTableScroll.scrollLeft = 0;
     const request = ++membersRequest;
     const filters = readMemberFilters();
+    document.querySelector('#memberButawColumn').textContent = butawColumnLabel(filters);
     memberMessage.className = 'table-message';
     memberMessage.textContent = 'Loading member records…';
     emptyMembers.classList.add('hidden');
@@ -386,9 +425,9 @@
     }
 
     total = result.count || 0;
-    (result.data || []).forEach(member => memberRows.append(renderMember(member, filters.year)));
+    (result.data || []).forEach(member => memberRows.append(renderMember(member, filters)));
     if (!total) {
-      emptyMembers.textContent = filters.search || filters.terminal || filters.status ? 'No members match these filters.' : 'No member records yet. Add a member to begin.';
+      emptyMembers.textContent = filters.search || filters.terminal || filters.status || filters.period ? 'No members match these filters.' : 'No member records yet. Add a member to begin.';
       emptyMembers.classList.remove('hidden');
     }
     memberMessage.textContent = '';
@@ -586,6 +625,22 @@
   dialog.addEventListener('click', event => { if (event.target === dialog) closeEditor(); });
   document.querySelector('#previousPage').addEventListener('click', () => { if (page > 0) { page -= 1; loadMembers(); } });
   document.querySelector('#nextPage').addEventListener('click', () => { if ((page + 1) * PAGE_SIZE < total) { page += 1; loadMembers(); } });
+  function updatePaymentPeriod() {
+    const mode = memberPaymentPeriod.value;
+    memberPaymentDateField.hidden = !mode;
+    memberPaymentRange.hidden = !mode;
+    if (mode && !memberPaymentDate.value) {
+      memberPaymentDate.value = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    }
+    const period = paymentDateRange(mode, memberPaymentDate.value);
+    memberPaymentRange.textContent = !period ? '' : mode === 'day'
+      ? 'Payments on ' + period.start
+      : 'Monday to Sunday: ' + period.start + ' to ' + period.end;
+    applyMemberFilters();
+  }
+
   function applyMemberFilters() {
     clearTimeout(searchTimer);
     page = 0;
@@ -596,10 +651,14 @@
     memberSearch.value = '';
     memberTerminal.value = '';
     memberStatus.value = '';
-    applyMemberFilters();
+    memberPaymentPeriod.value = '';
+    memberPaymentDate.value = '';
+    updatePaymentPeriod();
   });
   memberTerminal.addEventListener('change', applyMemberFilters);
   memberStatus.addEventListener('change', applyMemberFilters);
+  memberPaymentPeriod.addEventListener('change', updatePaymentPeriod);
+  memberPaymentDate.addEventListener('change', updatePaymentPeriod);
   memberSearch.addEventListener('input', () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(applyMemberFilters, 250);

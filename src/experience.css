@@ -699,3 +699,24 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
     min-height: 44px;
   }
 }
+
+.butaw-period-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+}
+.butaw-period-filters [hidden] { display: none; }
+.butaw-period-filters input {
+  min-height: 43px;
+  border: 0;
+  background: #fff;
+  color: #17202c;
+  font: inherit;
+}
+.butaw-period-filters p {
+  margin: 0;
+  color: #47566a;
+  font-size: 12px;
+}
