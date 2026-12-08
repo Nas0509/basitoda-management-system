@@ -425,7 +425,8 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   border-bottom: 1px solid var(--id-green);
   overflow-wrap: anywhere;
 }
-.id-classic-personal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4cqw; margin-top: 2cqw; }
+.id-classic-personal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqw; margin-top: 2cqw; }
+.id-classic-personal .id-classic-line span { font-size: 3cqw; }
 .id-classic-emergency { margin-top: 6cqw; }
 .id-classic-emergency h3 { margin: 0 0 1cqw; color: var(--id-green); font-size: 3.55cqw; }
 .id-classic-verify { display: grid; justify-items: center; gap: .75cqw; margin: auto 0 2cqw; padding-top: 2cqw; }
