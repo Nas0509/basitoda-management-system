@@ -60,6 +60,7 @@ body.admin-dashboard-body{display:block;min-height:100vh;padding:0;background:#f
 .dialog-close{width:34px;height:34px;border:0;border-radius:50%;background:#f2f3f5;color:#687382;font-size:23px;line-height:1;cursor:pointer}
 .member-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 .member-fields label{display:block;margin:11px 0 0;color:#303947;font-size:11px;font-weight:700}
+#memberForm select[name="area"]{margin-inline-start:8px}
 .member-fields input,.member-fields textarea{display:block;width:100%;min-height:42px;margin-top:6px;padding:9px 11px;border:1px solid #dfe3e8;border-radius:7px;background:#fff;color:#17202c;font:13px 'DM Sans',sans-serif}
 .member-fields textarea{resize:vertical}
 .member-fields input:focus,.member-fields textarea:focus{outline:0;border-color:#ed777c;box-shadow:0 0 0 3px #ed171f12}
