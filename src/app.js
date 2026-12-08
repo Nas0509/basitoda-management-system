@@ -63,6 +63,52 @@
     return window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
   }
 
+  async function canOpenPortal(client, user) {
+    const result = await client.from('profiles').select('role,account_status').eq('user_id', user.id).maybeSingle();
+    if (result.error) throw result.error;
+    const profile = result.data;
+    let warning;
+    if (!profile || !['admin', 'task_force', 'member'].includes(profile.role)) {
+      warning = 'Your BASITODA account role is missing. Contact the system administrator.';
+    } else if (profile.account_status !== 'approved') {
+      warning = profile.account_status === 'pending' ? 'Your registration is waiting for Admin approval.' : 'This account is not approved for access. Contact the Admin.';
+    } else if (profile.role === 'member') {
+      const member = await client.from('members').select('member_date').eq('auth_user_id', user.id).maybeSingle();
+      if (member.error) throw member.error;
+      const issue = rules.memberAccessIssue(member.data?.member_date);
+      if (issue) warning = rules.memberAccessMessages[issue];
+    }
+    if (!warning) return true;
+    await client.auth.signOut();
+    message.className = 'message';
+    message.textContent = warning;
+    return false;
+  }
+
+  async function restoreSession() {
+    if (openedFromFile || Object.hasOwn(rules.memberAccessMessages, membershipIssue)) return;
+    let savedSession = false;
+    button.disabled = true;
+    try {
+      const client = makeClient();
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (!data.session) return;
+      savedSession = true;
+      button.textContent = 'Restoring session…';
+      const { data: auth, error: userError } = await client.auth.getUser();
+      if (userError) throw userError;
+      if (auth.user && await canOpenPortal(client, auth.user)) {
+        window.location.replace('./dashboard.html');
+      }
+    } catch {
+      if (savedSession) message.textContent = 'Could not restore your session. Check your connection and reopen BASITODA to try again.';
+    } finally {
+      button.disabled = false;
+      button.innerHTML = 'Sign in <span aria-hidden="true">→</span>';
+    }
+  }
+
   document.querySelector('#togglePassword').addEventListener('click', event => {
     const visible = password.type === 'text';
     password.type = visible ? 'password' : 'text';
@@ -90,6 +136,7 @@
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (button.disabled) return;
     message.className = 'message'; message.textContent = '';
     const email = form.elements.email.value.trim();
     if (!email || !password.value) { message.textContent = 'Enter your email address and password.'; return; }
@@ -98,27 +145,10 @@
       const client = makeClient();
       const auth = await client.auth.signInWithPassword({ email: email, password: password.value });
       if (auth.error) throw auth.error;
-      const result = await client.from('profiles').select('role,account_status').eq('user_id', auth.data.user.id).maybeSingle();
-      if (result.error) throw result.error;
-      const profile = result.data;
-      if (!profile || !['admin','task_force','member'].includes(profile.role)) { await client.auth.signOut(); throw new Error('Your BASITODA account role is missing. Contact the system administrator.'); }
-      if (profile.account_status !== 'approved') {
-        await client.auth.signOut();
-        message.textContent = profile.account_status === 'pending' ? 'Your registration is waiting for Admin approval.' : 'This account is not approved for access. Contact the Admin.';
-        return;
-      }
-      if (profile.role === 'member') {
-        const member = await client.from('members').select('member_date').eq('auth_user_id', auth.data.user.id).maybeSingle();
-        const issue = member.error ? 'unverified' : rules.memberAccessIssue(member.data?.member_date);
-        if (issue) {
-          await client.auth.signOut();
-          message.textContent = rules.memberAccessMessages[issue];
-          return;
-        }
-      }
-      window.location.assign('./dashboard.html');
+      if (await canOpenPortal(client, auth.data.user)) window.location.assign('./dashboard.html');
     } catch (error) {
       message.textContent = error.message === 'Invalid login credentials' ? 'The email or password is incorrect.' : (error.message || 'Unable to sign in. Check your connection.');
     } finally { button.disabled = false; button.innerHTML = 'Sign in <span aria-hidden="true">→</span>'; }
   });
+  restoreSession();
 })();
