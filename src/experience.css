@@ -412,16 +412,16 @@ body.admin-dashboard-body .admin-welcome .member-today-chip strong,#adminToday{c
   min-height: 7cqw;
   margin: 0;
   padding-block: 1cqw;
-  border-bottom: 1px solid var(--id-green);
   font-size: 3.75cqw;
   line-height: 1.15;
 }
 .id-classic-write span { flex: none; color: var(--id-green); font-weight: 700; }
 .id-classic-write b { min-width: 0; overflow-wrap: anywhere; }
 .id-classic-personal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2cqw; margin-top: 2cqw; }
+.id-classic-personal .id-classic-line b { border-bottom: 0; }
 .id-classic-personal .id-classic-line span { font-size: 3cqw; }
 .id-classic-emergency { margin-top: 6cqw; }
-.id-classic-emergency h3 { margin: 0 0 1cqw; color: var(--id-green); font-size: 3.55cqw; text-decoration: underline; }
+.id-classic-emergency h3 { margin: 0 0 1cqw; color: var(--id-green); font-size: 3.55cqw; }
 .id-classic-verify { display: grid; justify-items: center; gap: .75cqw; margin: auto 0 2cqw; padding-top: 2cqw; }
 .id-classic-verify > div { padding: 2cqw; background: #fff; }
 .id-classic-verify > div:empty { display: none; }
