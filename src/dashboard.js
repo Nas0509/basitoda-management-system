@@ -62,7 +62,7 @@
   function renderMember(member, year) {
     const row = document.createElement('tr');
     row.append(
-      textCell(member.area, 'Terminal'),
+      textCell(member.area, 'Sector'),
       textCell(member.id_number, 'ID number'),
       textCell(member.last_name, 'Last name'),
       textCell(member.first_name, 'First name'),
@@ -163,7 +163,7 @@
         if (!result.data || result.data.length < batchSize) break;
         offset += batchSize;
       }
-      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','TERMINAL','BUTAW COLLECTED THIS YEAR','STATUS'];
+      const headers = ['DATE','BODY #','I.D. #','LAST NAME','FIRST NAME','M.I.','LICENSE #','ADDRESSES','POSITION','CONTACT NO.','SECTOR','BUTAW COLLECTED THIS YEAR','STATUS'];
       const rows = all.map(member => {
         const date = member.member_date ? new Date(member.member_date + 'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : '';
         const paid = currentYearButaw(member, filters.year);
